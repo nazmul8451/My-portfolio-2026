@@ -166,8 +166,8 @@ const Projects = () => {
                             </div>
                         </div>
                         <div className="flex flex-col">
-                            <h4 className="text-white font-bold text-base tracking-tight">Deployment in Progress</h4>
-                            <p className="text-gray-400 text-xs mt-0.5 font-medium">Coming soon to App Store & Play Store!</p>
+                            <h4 className="text-white font-bold text-base tracking-tight">Live on Play Store!</h4>
+                            <p className="text-gray-400 text-xs mt-0.5 font-medium">Check out TurfPlay — my own product! 🚀</p>
                         </div>
                         <button
                             onClick={() => setShowToast(false)}
