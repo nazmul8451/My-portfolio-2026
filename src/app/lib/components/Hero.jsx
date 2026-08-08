@@ -102,7 +102,7 @@ const Hero = () => {
 
                         {/* Buttons */}
                         <div ref={buttonsRef} className='flex sm:justify-start justify-center items-center mt-6 gap-4'>
-                            <a href="https://www.fiverr.com/rimonislam371/do-website-and-mobile-app-development-ios-app-development-as-flutter-developer?context_referrer=tailored_homepage_perseus&source=recently_viewed_gigs&ref_ctx_id=ae17ca95ed344471a42f31afbeff1c18&context=recommendation&pckg_id=1&pos=1&context_alg=recently_viewed&seller_online=true&imp_id=47004e4c-e398-4ba2-9fa3-77e650715786" target="_blank" rel="noopener noreferrer" className="px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 active:scale-95 duration-300 rounded-full font-bold text-white shadow-[0_0_20px_rgba(147,51,234,0.5)] border border-purple-400/20 relative overflow-hidden group">
+                            <a href="#contact" className="px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 active:scale-95 duration-300 rounded-full font-bold text-white shadow-[0_0_20px_rgba(147,51,234,0.5)] border border-purple-400/20 relative overflow-hidden group">
                                 <span className="relative z-10">Hire Me</span>
                                 <div className="absolute inset-0 bg-white/20 translate-x-[-100%] skew-x-12 group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
                             </a>
