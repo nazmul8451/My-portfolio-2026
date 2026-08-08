@@ -67,7 +67,7 @@ const Navbar = () => {
 
                 {/* Right: Resume Button */}
                 <div className="hidden md:flex items-center">
-                    <a href="https://drive.google.com/file/d/1tSDtNTtiAnwEgDxgW8qF3zcd5MqueDav/view?usp=sharing" target="_blank">
+                    <a href="https://drive.google.com/file/d/1iLQRecmPLa1fkMA-yvWLWfM_p5E3CZ1u/view?usp=sharing" target="_blank">
                         <button className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-6 py-2.5 rounded-full shadow-[0_0_15px_rgba(147,51,234,0.3)] transform hover:scale-105 duration-300 transition-all border border-purple-400/20">
                             <FiDownload /> Resume
                         </button>
@@ -110,7 +110,7 @@ const Navbar = () => {
                                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                                 TurfPlay — Live
                             </Link>
-                            <a href="https://drive.google.com/file/d/1tSDtNTtiAnwEgDxgW8qF3zcd5MqueDav/view?usp=sharing" target="_blank" className="w-full flex justify-center">
+                            <a href="https://drive.google.com/file/d/1iLQRecmPLa1fkMA-yvWLWfM_p5E3CZ1u/view?usp=sharing" target="_blank" className="w-full flex justify-center">
                                 <button className="flex items-center gap-2 bg-purple-600 px-8 py-3 rounded-full font-bold shadow-lg text-white">
                                     <FiDownload /> Download Resume
                                 </button>
