@@ -90,12 +90,6 @@ const Footer = () => {
            
                     <div className="footer-col sm:col-span-1 flex sm:justify-end items-center gap-5 mt-4 sm:mt-0">
                         <a
-                            href="https://github.com/nazmul8451"
-                            className="text-gray-400 hover:text-white text-xl transition"
-                        >
-                            <FaGithub />
-                        </a>
-                        <a
                             href="#"
                             className="text-gray-400 hover:text-white text-xl transition"
                         >

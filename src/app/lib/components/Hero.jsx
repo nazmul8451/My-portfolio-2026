@@ -117,7 +117,6 @@ const Hero = () => {
                         <div ref={socialRef} className="flex items-center justify-center lg:justify-start gap-6 mt-8">
                             {[
                                 { link: "https://www.facebook.com/rimon.islam.232860", icon: FaFacebookF },
-                                { link: "https://github.com/nazmul8451", icon: FaGithub },
                                 { link: "https://linkedin.com/", icon: FaLinkedinIn }
                             ].map((social, index) => (
                                 <a key={index} href={social.link} target="_blank" rel="noopener noreferrer"
