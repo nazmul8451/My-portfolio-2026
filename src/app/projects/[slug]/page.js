@@ -121,14 +121,16 @@ export default function ProjectDetails({ params }) {
                                 >
                                     <FaExternalLinkAlt /> Live Demo
                                 </a>
-                                <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full flex items-center justify-center gap-2.5 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 px-5 py-4 rounded-2xl text-white font-semibold text-sm transition-all active:scale-95 text-center"
-                                >
-                                    <FaGithub className="text-lg" /> Source Code
-                                </a>
+                                {project.github && (
+                                    <a
+                                        href={project.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-full flex items-center justify-center gap-2.5 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 px-5 py-4 rounded-2xl text-white font-semibold text-sm transition-all active:scale-95 text-center"
+                                    >
+                                        <FaGithub className="text-lg" /> Source Code
+                                    </a>
+                                )}
                                 <Link
                                     href="/#project"
                                     className="w-full flex items-center justify-center gap-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-5 py-4 rounded-2xl text-purple-300 hover:text-white font-semibold text-sm transition-all duration-300 active:scale-95 text-center"

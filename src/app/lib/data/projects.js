@@ -28,7 +28,6 @@ export const projects = [
             "Loyalty rewards stamp card and point dashboard",
             "Secured quick checkout integration via Stripe"
         ],
-        github: "https://github.com/nazmul8451/Coffee-Shop-App.git",
         live: "#",
     },
     {
@@ -46,7 +45,6 @@ export const projects = [
             "Historical valuation charts to track collection worth over time",
             "Wishlist and deck-building management tools"
         ],
-        github: "https://github.com/nazmul8451/PokemonCardScanner.git",
         live: "#",
     },
     {
@@ -64,7 +62,6 @@ export const projects = [
             "Secure post listing with image uploads and category classification",
             "User ratings and verified profiles for trust"
         ],
-        github: "https://github.com/nazmul8451/Djarna.git",
         live: "#",
     },
     {
@@ -81,7 +78,6 @@ export const projects = [
             "Personalized recommendations based on user interests",
             "Social engagement features including event comments and sharing"
         ],
-        github: "https://github.com/nazmul8451/Event-Discovery-App.git",
         live: "#",
     },
     {
@@ -98,7 +94,6 @@ export const projects = [
             "Flexible licensing options for commercial and personal usage",
             "Curated explorer feed featuring top-rated photographers"
         ],
-        github: "https://github.com/nazmul8451/Photopia-MomentMarketplace.git",
         live: "#",
     },
     {
@@ -115,7 +110,6 @@ export const projects = [
             "Multi-platform auto-posting (Instagram, TikTok, YouTube Shorts)",
             "Engagement metrics and analytics dashboard"
         ],
-        github: "https://github.com/Mosaidur/clip_frame.git",
         live: "#",
     },
     {
@@ -132,7 +126,6 @@ export const projects = [
             "Real-time order status tracking with driver navigation",
             "Personalized grocery lists and recurring orders"
         ],
-        github: "https://github.com/nazmul8451/Online-Grocary-App",
         live: "#",
     },
     {
@@ -149,7 +142,6 @@ export const projects = [
             "Workspace sharing with live synchronized comments",
             "Custom color-coded labels and priority filtering"
         ],
-        github: "https://github.com/nazmul8451/Task-Manager",
         live: "#",
     },
     {
@@ -166,7 +158,6 @@ export const projects = [
             "Markdown parser for clean rendering of code snippets and tables",
             "Offline chat history backup and exports"
         ],
-        github: "https://github.com/nazmul8451/Task-Manager",
         live: "#",
     },
     {
@@ -183,7 +174,6 @@ export const projects = [
             "Streak trackers and milestone calendars for user retention",
             "Offline mode for downloaded soundscapes"
         ],
-        github: "https://github.com/nazmul8451/Meditation-app.git",
         live: "#",
     },
     {
@@ -200,7 +190,6 @@ export const projects = [
             "Custom data tables with dynamic search filtering",
             "Automatic database migration handles"
         ],
-        github: "https://github.com/nazmul8451/SQLite-CRUD-APP.git",
         live: "#",
     },
 ];
