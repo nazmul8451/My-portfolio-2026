@@ -5,6 +5,7 @@ import { Geist, Geist_Mono, Preahvihear } from "next/font/google";
 import "./globals.css";
 import { ContextProvider } from "@/context/ContextProvider";
 import CustomCursor from "./lib/components/CustomCursor";
+import CodeProtection from "./lib/components/CodeProtection";
 import { ReactLenis, useLenis } from "@studio-freight/react-lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
@@ -72,9 +73,10 @@ const ScrollManager = () => {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${preahvihear.variable}`}>
-      <body className="antialiased font-sans bg-[#0a0213] text-gray-100 selection:bg-purple-500/30 selection:text-purple-200">
+      <body className="antialiased font-sans bg-[#0a0213] text-gray-100 selection:bg-purple-500/30 selection:text-purple-200 select-none">
         <ReactLenis root>
           <ScrollManager />
+          <CodeProtection />
           <ContextProvider>
             <CustomCursor />
             {children}
