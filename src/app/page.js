@@ -16,55 +16,33 @@ import Footer from "./lib/components/Footer";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
-  const sectionsRef = useRef([]);
-
-  useEffect(() => {
-
-    sectionsRef.current.forEach((section) => {
-      if (!section) return;
-
-      gsap.from(section, {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 80%",
-          end: "bottom 20%",
-          toggleActions: "play none none reverse",
-        },
-      });
-    });
-  }, []);
-
   return (
     <div className="bg-[#0a0213] text-white min-h-screen">
-      <div className=" sticky top-0 z-100" ref={(el) => (sectionsRef.current[0] = el)}>
+      <div className="sticky top-0 z-100">
         <Navbar />
       </div>
-      <div ref={(el) => (sectionsRef.current[1] = el)} id="home">
+      <div id="home">
         <Hero />
       </div>
-      <div ref={(el) => (sectionsRef.current[2] = el)} className="mb-[40px]" id="about">
+      <div className="mb-[40px]" id="about">
         <About />
       </div>
-      <div ref={(el) => (sectionsRef.current[3] = el)} className="mt-20 sm:mt-20" id="skill">
+      <div className="mt-20 sm:mt-20" id="skill">
         <Skill />
       </div>
-      <div ref={(el) => (sectionsRef.current[4] = el)} id="experience">
+      <div id="experience">
         <Experience />
       </div>
-      <div ref={(el) => (sectionsRef.current[5] = el)} id="my-product">
+      <div id="my-product">
         <MyProduct />
       </div>
-      <div ref={(el) => (sectionsRef.current[6] = el)} id="project">
+      <div id="project">
         <Projects />
       </div>
-      <div ref={(el) => (sectionsRef.current[7] = el)} id="contact">
+      <div id="contact">
         <Contact />
       </div>
-      <div ref={(el) => (sectionsRef.current[8] = el)}>
+      <div>
         <Footer />
       </div>
     </div>

@@ -2,7 +2,7 @@
 import React, { use, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaGithub, FaExternalLinkAlt, FaArrowLeft } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaApple, FaGooglePlay } from "react-icons/fa";
 import { projects } from "@/app/lib/data/projects";
 import Navbar from "@/app/lib/components/Navbar";
 import Footer from "@/app/lib/components/Footer";
@@ -18,6 +18,17 @@ export default function ProjectDetails({ params }) {
             e.preventDefault();
             setShowToast(true);
             setTimeout(() => setShowToast(false), 5000);
+        }
+    };
+
+    const handleBack = (e) => {
+        e.preventDefault();
+        if (typeof window !== "undefined") {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "/#project";
+            }
         }
     };
 
@@ -46,7 +57,7 @@ export default function ProjectDetails({ params }) {
                 {/* Back button */}
                 <Link
                     href="/#project"
-                    className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium transition-all mb-10 group"
+                    className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium transition-all mb-10 group cursor-pointer"
                 >
                     <span className="transform group-hover:-translate-x-1.5 transition-transform duration-300">
                         <FaArrowLeft />
@@ -114,13 +125,37 @@ export default function ProjectDetails({ params }) {
                         <div className="bg-white/5 border border-white/10 p-8 rounded-3xl space-y-6 shadow-[0_0_30px_rgba(168,85,247,0.05)]">
                             <h3 className="text-xl font-bold text-white mb-2">Project Links</h3>
                             <div className="flex flex-col gap-4">
-                                <a
-                                    href={project.live}
-                                    onClick={(e) => handleLiveClick(e, project.live)}
-                                    className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-lg hover:shadow-purple-500/25 transition-all active:scale-95 text-center"
-                                >
-                                    <FaExternalLinkAlt /> Live Demo
-                                </a>
+                                {project.appStore && (
+                                    <a
+                                        href={project.appStore}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-gray-900 via-gray-800 to-black hover:from-gray-800 hover:to-gray-700 border border-white/20 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] transition-all active:scale-95 text-center group"
+                                    >
+                                        <FaApple className="text-xl text-white group-hover:scale-110 transition-transform" />
+                                        <span>App Store</span>
+                                    </a>
+                                )}
+                                {project.playStore && (
+                                    <a
+                                        href={project.playStore}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-lg hover:shadow-emerald-500/25 transition-all active:scale-95 text-center group"
+                                    >
+                                        <FaGooglePlay className="text-lg text-white group-hover:scale-110 transition-transform" />
+                                        <span>Google Play</span>
+                                    </a>
+                                )}
+                                {project.live && (!project.appStore && !project.playStore) && (
+                                    <a
+                                        href={project.live}
+                                        onClick={(e) => handleLiveClick(e, project.live)}
+                                        className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-lg hover:shadow-purple-500/25 transition-all active:scale-95 text-center"
+                                    >
+                                        <FaExternalLinkAlt /> Live Demo
+                                    </a>
+                                )}
                                 {project.github && (
                                     <a
                                         href={project.github}
@@ -131,12 +166,13 @@ export default function ProjectDetails({ params }) {
                                         <FaGithub className="text-lg" /> Source Code
                                     </a>
                                 )}
-                                <Link
+                                <a
                                     href="/#project"
-                                    className="w-full flex items-center justify-center gap-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-5 py-4 rounded-2xl text-purple-300 hover:text-white font-semibold text-sm transition-all duration-300 active:scale-95 text-center"
+                                    onClick={handleBack}
+                                    className="w-full flex items-center justify-center gap-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-5 py-4 rounded-2xl text-purple-300 hover:text-white font-semibold text-sm transition-all duration-300 active:scale-95 text-center cursor-pointer"
                                 >
                                     <FaArrowLeft className="text-sm" /> Back to Projects
-                                </Link>
+                                </a>
                             </div>
                         </div>
 

@@ -114,6 +114,7 @@
 
 html {
   scroll-padding-top: 80px;
+  scrollbar-gutter: stable;
   /* Adjust based on navbar height */
 }
 

@@ -11,6 +11,7 @@ import project10 from '../../../assets/Desktop - 2.png';
 import project11 from '../../../assets/Screenshot 2026-04-21 021157.png';
 import project12 from '../../../assets/coffe_app_cover.png';
 import project13 from '../../../assets/djrana_cover.png';
+import turfplayCover from '../../../assets/Frame 9361 (1).png';
 
 export const projects = [
     {
@@ -49,36 +50,85 @@ export const projects = [
     },
     {
         slug: "djarna-marketplace",
-        title: "Djarna - Marketplace",
-        category: "E-Commerce",
+        title: "Djarna — Multi-Vendor Marketplace",
+        category: "E-Commerce / Mobile App",
         featured: true,
-        desc: "A comprehensive buy-and-sell marketplace platform inspired by Bikroy.com, allowing users to list products for sale and make secure purchases seamlessly.",
-        longDesc: "A premium buy-and-sell marketplace app inspired by Bikroy.com. Djarna allows local communities to safely trade goods with localized search capabilities, instant chat messaging, and category filter systems optimized for performance.",
+        isLive: true,
+        desc: "An enterprise-grade multi-vendor marketplace connecting buyers and sellers across West Africa with real-time chat, PayDunya mobile payments, dispute resolution, and Shorebird OTA updates.",
+        longDesc: "Djarna is a full-featured, cross-platform marketplace mobile application built with Flutter that empowers users to seamlessly discover, buy, and sell products. Inspired by modern classified and e-commerce platforms, it features a dual-role user architecture (Buyer & Seller), live 1-on-1 WebSocket chat (Socket.io), product boosting with integrated West African mobile wallets (Orange Money, Wave, Free Money via PayDunya), automated dispute resolution workflows with client-side compressed media uploads, and Shorebird Over-The-Air (OTA) code push for zero-downtime hotfixes.",
         img: project13,
-        tech: ["Flutter", "Rest API", "GetX", "Socket", "Push Notification"],
-        features: [
-            "Geo-location search to find deals close to home",
-            "Real-time in-app chat between buyers and sellers with push notifications",
-            "Secure post listing with image uploads and category classification",
-            "User ratings and verified profiles for trust"
+        tech: [
+            "Flutter",
+            "Dart",
+            "Provider",
+            "REST API",
+            "Socket.io",
+            "PayDunya",
+            "Shorebird OTA",
+            "Firebase FCM",
+            "GetStorage"
         ],
-        live: "#",
+        features: [
+            "Dual-Role Ecosystem: Seamless switching between buyer and seller modes within a single account",
+            "Real-Time In-App Messaging: Low-latency 1-on-1 WebSocket chat directly linked to product listings with unread badges",
+            "Product Boosting & Monetization: Integrated PayDunya mobile money payments (Orange Money, Wave, Free Money)",
+            "Order & Dispute Management: Full order lifecycle tracking with evidence-backed dispute workflows and compressed image uploads",
+            "Push Notifications & Deep Linking: Multi-state FCM alerts with deep links routing directly to specific products and chats",
+            "Zero-Downtime Shorebird OTA: Instant production bug fixes and UI updates without App Store / Play Store delays",
+            "Multilingual Support (i18n): Native internationalization support for French (fr) and English (en)"
+        ],
+        live: "https://play.google.com/store/apps/details?id=com.mohamed.djarna&pcampaignid=web_share",
+        appStore: "https://apps.apple.com/pk/app/djarna/id6787214492",
+        playStore: "https://play.google.com/store/apps/details?id=com.mohamed.djarna&pcampaignid=web_share",
+    },
+    {
+        slug: "turfplay-app",
+        title: "TurfPlay — On-Demand Sports Turf Booking SaaS",
+        category: "SaaS Platform / Mobile App",
+        featured: true,
+        isLive: true,
+        desc: "My flagship sports-tech SaaS platform empowering players to discover, book, and pay for sports turfs in real-time, while providing venue owners an automated slot & revenue management engine. Live on Google Play.",
+        longDesc: "TurfPlay is my proprietary SaaS (Software-as-a-Service) product engineered from the ground up to revolutionize sports facility management and player booking experiences. Built solo with Flutter and a scalable cloud backend, TurfPlay bridges the gap between sports enthusiasts and arena owners. Players can instantly discover nearby venues (Football, Cricket, Badminton), view real-time turf availability, book slots seamlessly, and receive digital passes. For venue managers, TurfPlay provides an automated scheduling dashboard that eliminates double-booking chaos and accelerates venue revenue growth.",
+        img: turfplayCover,
+        tech: [
+            "Flutter",
+            "Dart",
+            "GetX",
+            "REST API",
+            "Firebase",
+            "Payment Gateway",
+            "Google Maps API",
+            "Cloud Functions"
+        ],
+        features: [
+            "Real-Time Slot Engine: Instant ground reservation with optimistic UI locks to guarantee zero double-bookings",
+            "Geo-Location Discovery: Interactive Google Maps integration with radius-based search and filter by sport & amenities",
+            "Secure Payment Gateway: Instant online checkout with digital invoice generation and SMS/App notification alerts",
+            "Multi-Sport Venue Support: Customizable time-slot matrices for Football 5-a-side/7-a-side, Cricket turfs, and Badminton courts",
+            "Venue Operations Dashboard: Automated revenue tracking, peak-hour analytics, and manual walk-in management tools",
+            "High-Performance Architecture: Designed for low-latency concurrent traffic during peak evening and weekend booking rushes"
+        ],
+        live: "https://play.google.com/store/apps/details?id=com.turfplay.app&hl=en",
+        playStore: "https://play.google.com/store/apps/details?id=com.turfplay.app&hl=en",
     },
     {
         slug: "event-discovery",
-        title: "Event Discovery App",
-        category: "Mobile App",
-        desc: "A feature-rich event discovery app with real-time maps, category filtering, and social engagement tools.",
-        longDesc: "A feature-rich event planning and discovery application. It helps users find near-by concerts, meetups, and workshops using an interactive map, and features tools for seamless ticket reservation and event hosting.",
+        title: "Gathering — Event Discovery & Social",
+        category: "Mobile App / Social",
+        featured: true,
+        isLive: true,
+        desc: "A feature-rich social event discovery app with real-time maps, ticket reservations, category filtering, and social engagement tools. Live on Google Play.",
+        longDesc: "Gathering is a feature-rich event planning and discovery application built with Flutter. It helps users find nearby concerts, meetups, parties, and workshops using an interactive map, and features tools for seamless ticket reservation, digital check-ins, and event hosting.",
         img: project7,
-        tech: ["Flutter", "Dart", "Google Maps", "Firebase"],
+        tech: ["Flutter", "Dart", "Google Maps", "Firebase", "REST API"],
         features: [
             "Interactive Google Maps implementation with custom event markers",
             "Real-time ticket registration and digital check-ins via QR codes",
-            "Personalized recommendations based on user interests",
-            "Social engagement features including event comments and sharing"
+            "Personalized recommendations based on user interests and location",
+            "Social engagement features including event comments, RSVPs, and sharing"
         ],
-        live: "#",
+        live: "https://play.google.com/store/apps/details?id=com.gathering.social&pcampaignid=web_share",
+        playStore: "https://play.google.com/store/apps/details?id=com.gathering.social&pcampaignid=web_share",
     },
     {
         slug: "photopia-marketplace",

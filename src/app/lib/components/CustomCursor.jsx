@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring } from 'motion/react';
 const CustomCursor = () => {
     const cursorX = useMotionValue(-100);
     const cursorY = useMotionValue(-100);
+    const [isVisible, setIsVisible] = useState(false);
 
     const springConfig = { damping: 25, stiffness: 700 };
     const cursorXSpring = useSpring(cursorX, springConfig);
@@ -16,6 +17,7 @@ const CustomCursor = () => {
         const mouseMove = (e) => {
             cursorX.set(e.clientX);
             cursorY.set(e.clientY);
+            setIsVisible(true);
         };
 
         window.addEventListener("mousemove", mouseMove);
@@ -83,7 +85,7 @@ const CustomCursor = () => {
 
     return (
         <motion.div
-            className="fixed top-0 left-0 rounded-full pointer-events-none z-[9999] hidden lg:block"
+            className={`fixed top-0 left-0 rounded-full pointer-events-none z-[9999] hidden lg:block transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
             style={{
                 translateX: cursorXSpring,
                 translateY: cursorYSpring,

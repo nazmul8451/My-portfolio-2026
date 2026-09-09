@@ -35,20 +35,22 @@ const Skill = () => {
     const titleRef = useRef(null);
 
     useEffect(() => {
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse",
-            }
-        });
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 85%",
+                    toggleActions: "play none none none",
+                }
+            });
 
-        tl.fromTo(titleRef.current,
-            { opacity: 0, scale: 0.5 },
-            { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)" }
-        );
+            tl.fromTo(titleRef.current,
+                { opacity: 0, scale: 0.5 },
+                { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)" }
+            );
+        }, sectionRef);
 
+        return () => ctx.revert();
     }, []);
 
     const rowOne = [

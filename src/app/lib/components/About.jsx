@@ -15,25 +15,27 @@ const About = () => {
     const cardsRef = useRef(null);
 
     useEffect(() => {
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse",
-            }
-        });
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 85%",
+                    toggleActions: "play none none none",
+                }
+            });
 
-        tl.fromTo(titleRef.current,
-            { opacity: 0, y: -30 },
-            { opacity: 1, y: 0, duration: 0.8 }
-        )
-            .fromTo(cardsRef.current.children,
-                { opacity: 0, y: 50, scale: 0.9 },
-                { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.2 },
-                "-=0.4"
-            );
+            tl.fromTo(titleRef.current,
+                { opacity: 0, y: -30 },
+                { opacity: 1, y: 0, duration: 0.8 }
+            )
+                .fromTo(cardsRef.current.children,
+                    { opacity: 0, y: 50, scale: 0.9 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.2 },
+                    "-=0.4"
+                );
+        }, sectionRef);
 
+        return () => ctx.revert();
     }, []);
 
     return (
