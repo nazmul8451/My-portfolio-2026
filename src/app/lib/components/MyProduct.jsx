@@ -109,10 +109,10 @@ export default function MyProduct() {
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             </div>
 
-            <div className="max-w-[1600px] mx-auto px-6 lg:px-12 relative z-10">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
 
                 {/* Section Editorial Header */}
-                <div className="max-w-3xl mb-12 lg:mb-16">
+                <div className="max-w-3xl mb-10 sm:mb-12 lg:mb-16">
                     <div
                         ref={badgeRef}
                         className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 backdrop-blur-md mb-4"
@@ -124,13 +124,13 @@ export default function MyProduct() {
                     </div>
 
                     <div ref={titleRef}>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4 leading-[1.15]">
+                        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-3 sm:mb-4 leading-[1.15]">
                             Solving real-world turf booking friction with{" "}
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
                                 TurfPlay.
                             </span>
                         </h2>
-                        <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
+                        <p className="text-gray-400 text-xs sm:text-sm lg:text-base leading-relaxed">
                             Conceived, architected, and built from scratch to eliminate double-booking chaos for venue owners while giving athletes instant, frictionless ground reservations.
                         </p>
                     </div>
@@ -147,10 +147,10 @@ export default function MyProduct() {
                     <div className="grid lg:grid-cols-12 gap-0">
 
                         {/* Left Column: Product Context & Highlights (7 Cols) */}
-                        <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+                        <div className="lg:col-span-7 p-4 sm:p-8 lg:p-12 flex flex-col justify-between">
                             <div>
                                 {/* Status & Title */}
-                                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-4">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <div className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -167,7 +167,7 @@ export default function MyProduct() {
                                     </span>
                                 </div>
 
-                                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mb-2">
                                     TurfPlay — Sports Arena Booking Platform
                                 </h3>
                                 <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-6">
@@ -175,14 +175,14 @@ export default function MyProduct() {
                                 </p>
 
                                 {/* 2x2 Feature Grid */}
-                                <div className="grid sm:grid-cols-2 gap-3.5 mb-8">
+                                <div className="grid sm:grid-cols-2 gap-3.5 mb-6 sm:mb-8">
                                     {keyHighlights.map((item, idx) => (
                                         <div
                                             key={idx}
-                                            className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-emerald-500/30 transition-colors group"
+                                            className="p-3 sm:p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-emerald-500/30 transition-colors group"
                                         >
                                             <div className="flex items-center gap-2.5 mb-1.5">
-                                                <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xs group-hover:bg-emerald-500/20 transition-colors">
+                                                <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xs group-hover:bg-emerald-500/20 transition-colors flex-shrink-0">
                                                     <item.icon />
                                                 </div>
                                                 <h4 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
@@ -197,7 +197,7 @@ export default function MyProduct() {
                                 </div>
 
                                 {/* Tech Stack Tags */}
-                                <div className="flex flex-wrap items-center gap-1.5 mb-8">
+                                <div className="flex flex-wrap items-center gap-1.5 mb-6 sm:mb-8">
                                     <span className="text-xs text-gray-400 font-medium mr-1">Stack:</span>
                                     {techStack.map((tech, i) => (
                                         <span
@@ -216,39 +216,39 @@ export default function MyProduct() {
                                     href="https://play.google.com/store/apps/details?id=com.turfplay.app&hl=en"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all active:scale-95"
+                                    className="flex-1 sm:flex-none justify-center flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all active:scale-95 text-center min-h-[44px]"
                                 >
-                                    <FaGooglePlay className="text-base" />
+                                    <FaGooglePlay className="text-base flex-shrink-0" />
                                     <span>Download on Google Play</span>
                                 </a>
 
                                 <Link
                                     href="/projects/turfplay-app"
-                                    className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-gray-200 hover:text-white font-semibold text-xs sm:text-sm transition-all active:scale-95"
+                                    className="flex-1 sm:flex-none justify-center flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-gray-200 hover:text-white font-semibold text-xs sm:text-sm transition-all active:scale-95 text-center min-h-[44px]"
                                 >
                                     <span>View Architecture</span>
-                                    <FaArrowRight className="text-xs text-emerald-400" />
+                                    <FaArrowRight className="text-xs text-emerald-400 flex-shrink-0" />
                                 </Link>
                             </div>
                         </div>
 
                         {/* Right Column: High-Res Mockup Showcase (5 Cols) */}
-                        <div className="lg:col-span-5 relative min-h-[340px] sm:min-h-[420px] lg:min-h-full bg-gradient-to-br from-emerald-950/30 via-black/40 to-transparent p-6 lg:p-8 flex items-center justify-center border-t lg:border-t-0 lg:border-l border-white/10">
+                        <div className="lg:col-span-5 relative min-h-[300px] sm:min-h-[380px] lg:min-h-full bg-gradient-to-br from-emerald-950/30 via-black/40 to-transparent p-4 sm:p-6 lg:p-8 flex items-center justify-center border-t lg:border-t-0 lg:border-l border-white/10">
                             {/* Inner subtle glow */}
                             <div className="absolute inset-0 bg-emerald-500/5 pointer-events-none" />
 
-                            <div className="relative w-full h-full min-h-[300px] flex items-center justify-center">
+                            <div className="relative w-full h-full min-h-[260px] flex items-center justify-center">
                                 <Image
                                     src={turfplayCover}
                                     alt="TurfPlay SaaS Platform"
-                                    className="object-contain max-h-[380px] w-auto rounded-2xl shadow-2xl border border-white/10 hover:scale-[1.02] transition-transform duration-500"
+                                    className="object-contain max-h-[300px] sm:max-h-[380px] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10 hover:scale-[1.02] transition-transform duration-500"
                                     priority
                                 />
                             </div>
 
                             {/* Floating Architecture Badge */}
-                            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 px-3.5 py-2 rounded-xl bg-[#030014]/90 backdrop-blur-md border border-emerald-500/30 text-left shadow-xl flex items-center gap-3">
-                                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+                            <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 max-w-[calc(100%-24px)] sm:max-w-none px-3 sm:px-3.5 py-2 rounded-xl bg-[#030014]/90 backdrop-blur-md border border-emerald-500/30 text-left shadow-xl flex items-center gap-2.5 sm:gap-3">
+                                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
                                 <div>
                                     <p className="text-[10px] uppercase font-bold tracking-wider text-emerald-300">
                                         Multi-Venue Engine

@@ -53,11 +53,11 @@ export default function ProjectDetails({ params }) {
             <Navbar />
 
             {/* Main Content */}
-            <main className="flex-grow max-w-[1200px] w-full mx-auto px-6 py-24 sm:py-32 relative z-10">
+            <main className="flex-grow max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
                 {/* Back button */}
                 <Link
                     href="/#project"
-                    className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium transition-all mb-10 group cursor-pointer"
+                    className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium text-xs sm:text-sm transition-all mb-8 sm:mb-10 group cursor-pointer"
                 >
                     <span className="transform group-hover:-translate-x-1.5 transition-transform duration-300">
                         <FaArrowLeft />
@@ -86,7 +86,7 @@ export default function ProjectDetails({ params }) {
                             <div className="inline-block px-4 py-1.5 rounded-full bg-purple-950/80 backdrop-blur-md border border-purple-500/30 text-xs font-semibold text-purple-300 uppercase tracking-wider">
                                 {project.category}
                             </div>
-                            <h1 className="text-4xl sm:text-5xl font-extrabold bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-200 to-cyan-400">
+                            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-200 to-cyan-400 leading-tight break-words">
                                 {project.title}
                             </h1>
                         </div>
@@ -198,21 +198,22 @@ export default function ProjectDetails({ params }) {
             </main>
 
             {/* Toast Notification */}
-            <div className={`fixed bottom-10 left-1/2 -translate-x-1/2 lg:left-auto lg:right-10 lg:translate-x-0 z-[100] transition-all duration-500 transform ${showToast ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
-                <div className="bg-[#030014]/90 backdrop-blur-xl border border-purple-500/30 px-6 py-4 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.3)] flex items-center gap-5 min-w-[320px]">
-                    <div className="relative">
+            <div className={`fixed bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 lg:left-auto lg:right-10 lg:translate-x-0 z-[100] transition-all duration-500 transform ${showToast ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
+                <div className="bg-[#030014]/90 backdrop-blur-xl border border-purple-500/30 px-4 sm:px-6 py-3.5 sm:py-4 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.3)] flex items-center gap-3 sm:gap-5 w-[calc(100vw-32px)] max-w-md sm:w-auto">
+                    <div className="relative flex-shrink-0">
                         <div className="absolute inset-0 bg-purple-500 blur-lg opacity-40 animate-pulse"></div>
-                        <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center border border-white/20 shadow-inner">
-                            <FaExternalLinkAlt className="text-white text-xl" />
+                        <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center border border-white/20 shadow-inner">
+                            <FaExternalLinkAlt className="text-white text-lg sm:text-xl" />
                         </div>
                     </div>
-                    <div className="flex flex-col text-left">
-                        <h4 className="text-white font-bold text-base tracking-tight">Deployment in Progress</h4>
-                        <p className="text-gray-400 text-xs mt-0.5 font-medium">Coming soon to App Store & Play Store!</p>
+                    <div className="flex flex-col min-w-0 flex-1 text-left">
+                        <h4 className="text-white font-bold text-sm sm:text-base tracking-tight truncate">Deployment in Progress</h4>
+                        <p className="text-gray-400 text-xs mt-0.5 font-medium line-clamp-1">Coming soon to App Store & Play Store!</p>
                     </div>
                     <button
                         onClick={() => setShowToast(false)}
-                        className="ml-auto text-gray-500 hover:text-white transition-colors"
+                        className="ml-auto text-gray-500 hover:text-white transition-colors p-1"
+                        aria-label="Close notification"
                     >
                         ✕
                     </button>

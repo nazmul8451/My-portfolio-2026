@@ -87,31 +87,31 @@ const Experience = () => {
     }, []);
 
     return (
-        <div ref={sectionRef} id="experience" className="relative max-w-[1400px] mx-auto px-4 sm:px-6 py-20 overflow-hidden">
+        <div ref={sectionRef} id="experience" className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-16 sm:py-20 overflow-hidden">
             
             {/* Section Header */}
-            <div className="z-10 mb-16">
+            <div className="z-10 mb-12 sm:mb-16">
                 <div ref={titleRef} className="relative">
                     <div className="flex justify-center">
-                        <h2 className="text-3xl sm:text-5xl font-bold absolute text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 uppercase tracking-wider">
+                        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold absolute text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 uppercase tracking-wider">
                             My Journey
                         </h2>
                     </div>
-                    <div className="w-[350px] sm:w-[500px] h-[70px] sm:h-[100px] mx-auto opacity-50">
-                        <Image src={BorderImage} width={500} height={0} className="object-contain" alt="borderimage" />
+                    <div className="w-full max-w-[300px] sm:max-w-[500px] h-[60px] sm:h-[90px] mx-auto opacity-50 flex items-center justify-center">
+                        <Image src={BorderImage} width={500} height={80} className="w-full h-auto object-contain" alt="borderimage" />
                     </div>
                 </div>
             </div>
 
             {/* Timeline Container */}
-            <div ref={timelineRef} className="relative mt-10">
+            <div ref={timelineRef} className="relative mt-8 sm:mt-10">
                 {/* Central Vertical Line */}
                 <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-white/10 rounded-full hidden md:block">
                     <div ref={lineRef} className="w-full bg-gradient-to-b from-purple-500 via-pink-500 to-cyan-500 rounded-full shadow-[0_0_15px_rgba(168,85,247,0.8)]" />
                 </div>
 
                 {/* Experience Cards */}
-                <div className="space-y-12 md:space-y-0">
+                <div className="space-y-8 md:space-y-0">
                     {experiences.map((exp, index) => (
                         <div key={index} className={`exp-card relative flex items-center justify-between w-full md:mb-20 ${index % 2 === 0 ? "md:flex-row-reverse" : "md:flex-row"}`}>
                             
@@ -124,35 +124,35 @@ const Experience = () => {
                             </div>
 
                             {/* Experience Content Card */}
-                            <div className="w-full md:w-[45%] bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 hover:border-purple-500/50 transition-all duration-500 hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] group relative overflow-hidden">
+                            <div className="w-full md:w-[45%] bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5 sm:p-7 md:p-8 hover:border-purple-500/50 transition-all duration-500 hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] group relative overflow-hidden">
                                 
                                 {/* Background Glow */}
                                 <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-600/10 blur-[80px] group-hover:bg-purple-600/20 transition-colors duration-500" />
                                 
                                 <div className="flex flex-col gap-2 relative z-10">
                                     <div className="flex items-center justify-between flex-wrap gap-2">
-                                        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                                        <h3 className="text-lg sm:text-2xl font-bold text-white group-hover:text-purple-400 transition-colors pr-8 md:pr-0">
                                             {exp.title}
                                         </h3>
-                                        <span className="px-4 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">
+                                        <span className="px-3 sm:px-4 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-medium">
                                             {exp.date}
                                         </span>
                                     </div>
                                     
-                                    <div className="flex items-center gap-2 text-gray-400 text-sm mb-4">
+                                    <div className="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-3 sm:mb-4">
                                         <span className="text-pink-400 font-semibold">{exp.company}</span>
                                         <span>•</span>
                                         <span>{exp.location}</span>
                                     </div>
 
-                                    <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+                                    <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-4 sm:mb-6">
                                         {exp.desc}
                                     </p>
 
                                     {/* Skills Tags */}
-                                    <div className="flex flex-wrap gap-2">
+                                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                                         {exp.skills.map((skill, sIndex) => (
-                                            <span key={sIndex} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-400 group-hover:border-purple-500/30 transition-colors">
+                                            <span key={sIndex} className="px-2.5 sm:px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] sm:text-xs text-gray-400 group-hover:border-purple-500/30 transition-colors">
                                                 {skill}
                                             </span>
                                         ))}
@@ -160,7 +160,7 @@ const Experience = () => {
                                 </div>
 
                                 {/* Mobile Icon (Only visible on small screens) */}
-                                <div className="absolute top-6 right-6 md:hidden text-purple-500/30 text-4xl">
+                                <div className="absolute top-5 right-5 md:hidden text-purple-500/20 text-3xl pointer-events-none">
                                     {exp.icon}
                                 </div>
                             </div>

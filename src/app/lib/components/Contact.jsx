@@ -53,47 +53,45 @@ const Contact = () => {
     }, []);
 
     return (
-        <section ref={sectionRef} className="w-full max-w-[1400px] mx-auto px-2">
+        <section ref={sectionRef} className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-16 sm:py-20 overflow-hidden">
 
-
-            <div ref={titleRef} className=" relative w-[330px] sm:w-[500px] mx-auto">
-
-                <div className="flex justify-center  ">
-
-                    <h1 className="text-2xl sm:text-4xl mb-1  text-center text-white font-semibold">CONTACT ME</h1>
-
+            <div ref={titleRef} className="relative w-full max-w-[300px] sm:max-w-[500px] mx-auto mb-8 sm:mb-12">
+                <div className="flex justify-center">
+                    <h2 className="text-2xl sm:text-4xl mb-1 text-center text-white font-semibold tracking-wider">
+                        CONTACT ME
+                    </h2>
                 </div>
-                <div className="absolute -top-5">
-                    <Image src={borderImge} width={500} height={0} alt="border-image"></Image>
+                <div className="w-full max-w-[300px] sm:max-w-[500px] h-[60px] sm:h-[90px] mx-auto opacity-50 flex items-center justify-center">
+                    <Image src={borderImge} width={500} height={80} className="w-full h-auto object-contain" alt="border-image" />
                 </div>
             </div>
-            <div className="flex items-center justify-center mt-9">
 
-                <div className="max-w-[1500px] w-full grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="flex items-center justify-center mt-4 sm:mt-6">
 
+                <div className="max-w-[1500px] w-full grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
 
-                    <div ref={formRef} className="bg-white/10 backdrop-blur-lg border border-purple-500 rounded-2xl p-8 flex flex-col gap-6 shadow-lg">
-                        <h2 className="text-3xl font-bold text-white mb-4">Get in Touch</h2>
+                    <div ref={formRef} className="bg-white/10 backdrop-blur-lg border border-purple-500/40 rounded-2xl p-5 sm:p-8 flex flex-col gap-4 sm:gap-6 shadow-lg">
+                        <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 sm:mb-4">Get in Touch</h3>
 
                         <input
                             type="text"
                             placeholder="Your Name"
-                            className="w-full p-3 rounded-lg border border-purple-500 bg-transparent text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            className="w-full p-3 sm:p-3.5 text-sm sm:text-base rounded-lg border border-purple-500/50 bg-transparent text-white placeholder-purple-300/70 focus:outline-none focus:ring-2 focus:ring-purple-500 min-h-[44px]"
                         />
 
                         <input
                             type="email"
                             placeholder="Your Email"
-                            className="w-full p-3 rounded-lg border border-purple-500 bg-transparent text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            className="w-full p-3 sm:p-3.5 text-sm sm:text-base rounded-lg border border-purple-500/50 bg-transparent text-white placeholder-purple-300/70 focus:outline-none focus:ring-2 focus:ring-purple-500 min-h-[44px]"
                         />
 
                         <textarea
                             placeholder="Your Message"
                             rows={5}
-                            className="w-full p-3 rounded-lg border border-purple-500 bg-transparent text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                            className="w-full p-3 sm:p-3.5 text-sm sm:text-base rounded-lg border border-purple-500/50 bg-transparent text-white placeholder-purple-300/70 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
                         ></textarea>
 
-                        <button className="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 rounded-lg transition-all">
+                        <button className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold py-3 sm:py-3.5 px-6 rounded-xl transition-all shadow-lg min-h-[44px] cursor-pointer active:scale-98">
                             Send Message
                         </button>
                     </div>

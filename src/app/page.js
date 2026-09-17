@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   return (
-    <div className="bg-[#0a0213] text-white min-h-screen">
+    <div className="bg-[#0a0213] text-white min-h-screen w-full max-w-full overflow-x-hidden">
       <div className="sticky top-0 z-100">
         <Navbar />
       </div>

@@ -69,7 +69,7 @@ function ProjectsArchiveContent() {
             <Navbar />
 
             {/* Main Content Container */}
-            <main className="flex-grow max-w-[1600px] w-full mx-auto px-6 pt-20 pb-12 lg:pt-24 lg:pb-16 relative z-10">
+            <main className="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-12 pt-20 pb-12 lg:pt-24 lg:pb-16 relative z-10">
                 {/* Back to Projects Section Link */}
                 <Link
                     href="/#project"
@@ -206,7 +206,7 @@ function ProjectsArchiveContent() {
                                                 <>
                                                     <Link
                                                         href={`/projects/${p.slug}`}
-                                                        className="w-full flex items-center justify-center gap-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-3 py-2 rounded-xl text-purple-300 hover:text-white font-semibold text-xs transition-all text-center"
+                                                        className="w-full flex items-center justify-center gap-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-3 py-2 rounded-xl text-purple-300 hover:text-white font-semibold text-xs transition-all text-center min-h-[36px]"
                                                     >
                                                         View Details
                                                     </Link>
@@ -215,7 +215,7 @@ function ProjectsArchiveContent() {
                                                             href={p.appStore}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="flex items-center justify-center gap-1.5 bg-gradient-to-r from-gray-900 to-black hover:from-gray-800 hover:to-gray-700 border border-white/20 px-2 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all active:scale-95 text-center group/btn"
+                                                            className="flex items-center justify-center gap-1.5 bg-gradient-to-r from-gray-900 to-black hover:from-gray-800 hover:to-gray-700 border border-white/20 px-2 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all active:scale-95 text-center group/btn min-h-[36px]"
                                                         >
                                                             <FaApple className="text-sm group-hover/btn:scale-110 transition-transform" /> App Store
                                                         </a>
@@ -223,17 +223,17 @@ function ProjectsArchiveContent() {
                                                             href={p.playStore}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-2 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-lg hover:shadow-emerald-500/25 transition-all active:scale-95 text-center group/btn"
+                                                            className="flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-2 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-lg hover:shadow-emerald-500/25 transition-all active:scale-95 text-center group/btn min-h-[36px]"
                                                         >
                                                             <FaGooglePlay className="text-xs group-hover/btn:scale-110 transition-transform" /> Google Play
                                                         </a>
                                                     </div>
                                                 </>
                                             ) : (
-                                                <div className="flex items-center gap-2">
+                                                <div className="flex flex-wrap items-center gap-2">
                                                     <Link
                                                         href={`/projects/${p.slug}`}
-                                                        className="flex-1 flex items-center justify-center gap-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-3 py-2 rounded-xl text-purple-300 hover:text-white font-semibold text-xs transition-all text-center"
+                                                        className="flex-1 min-w-[120px] flex items-center justify-center gap-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-3 py-2 rounded-xl text-purple-300 hover:text-white font-semibold text-xs transition-all text-center min-h-[36px]"
                                                     >
                                                         View Details
                                                     </Link>
@@ -242,7 +242,7 @@ function ProjectsArchiveContent() {
                                                             href={p.playStore}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="flex-1 flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-lg hover:shadow-emerald-500/25 transition-all active:scale-95 text-center group/btn"
+                                                            className="flex-1 min-w-[110px] flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-lg hover:shadow-emerald-500/25 transition-all active:scale-95 text-center group/btn min-h-[36px]"
                                                         >
                                                             <FaGooglePlay className="text-xs group-hover/btn:scale-110 transition-transform" /> Google Play
                                                         </a>
@@ -252,7 +252,7 @@ function ProjectsArchiveContent() {
                                                             href={p.appStore}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="flex-1 flex items-center justify-center gap-1.5 bg-gradient-to-r from-gray-900 to-black hover:from-gray-800 hover:to-gray-700 border border-white/20 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all active:scale-95 text-center group/btn"
+                                                            className="flex-1 min-w-[100px] flex items-center justify-center gap-1.5 bg-gradient-to-r from-gray-900 to-black hover:from-gray-800 hover:to-gray-700 border border-white/20 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all active:scale-95 text-center group/btn min-h-[36px]"
                                                         >
                                                             <FaApple className="text-sm group-hover/btn:scale-110 transition-transform" /> App Store
                                                         </a>
@@ -261,17 +261,17 @@ function ProjectsArchiveContent() {
                                                         <a
                                                             href={p.live}
                                                             onClick={(e) => handleLiveClick(e, p.live)}
-                                                            className="flex-1 flex items-center justify-center gap-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-lg hover:shadow-purple-500/25 transition-all active:scale-95 text-center"
+                                                            className="flex-1 min-w-[80px] flex items-center justify-center gap-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:shadow-lg hover:shadow-purple-500/25 transition-all active:scale-95 text-center min-h-[36px]"
                                                         >
                                                             <FaExternalLinkAlt className="text-xs" /> Live
                                                         </a>
                                                     )}
                                                     {p.github && (
-                                                        <a
-                                                            href={p.github}
+                                                        <a 
+                                                            href={p.github} 
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="flex-1 flex items-center justify-center gap-1.5 bg-white/5 border border-white/10 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:bg-white/10 hover:border-white/20 transition-all active:scale-95 text-center"
+                                                            className="flex-1 min-w-[80px] flex items-center justify-center gap-1.5 bg-white/5 border border-white/10 px-3 py-2 rounded-xl text-white font-semibold text-xs hover:bg-white/10 hover:border-white/20 transition-all active:scale-95 text-center min-h-[36px]"
                                                         >
                                                             <FaGithub className="text-sm" /> Source
                                                         </a>
@@ -312,24 +312,25 @@ function ProjectsArchiveContent() {
 
             {/* Toast Notification */}
             <div
-                className={`fixed bottom-10 left-1/2 -translate-x-1/2 lg:left-auto lg:right-10 lg:translate-x-0 z-[100] transition-all duration-500 transform ${
+                className={`fixed bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 lg:left-auto lg:right-10 lg:translate-x-0 z-[100] transition-all duration-500 transform ${
                     showToast ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0 pointer-events-none"
                 }`}
             >
-                <div className="bg-[#030014]/90 backdrop-blur-xl border border-purple-500/30 px-6 py-4 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.3)] flex items-center gap-5 min-w-[320px]">
-                    <div className="relative">
+                <div className="bg-[#030014]/90 backdrop-blur-xl border border-purple-500/30 px-4 sm:px-6 py-3.5 sm:py-4 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.3)] flex items-center gap-3 sm:gap-5 w-[calc(100vw-32px)] max-w-md sm:w-auto">
+                    <div className="relative flex-shrink-0">
                         <div className="absolute inset-0 bg-purple-500 blur-lg opacity-40 animate-pulse"></div>
-                        <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center border border-white/20 shadow-inner">
-                            <FaExternalLinkAlt className="text-white text-xl" />
+                        <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center border border-white/20 shadow-inner">
+                            <FaExternalLinkAlt className="text-white text-lg sm:text-xl" />
                         </div>
                     </div>
-                    <div className="flex flex-col text-left">
-                        <h4 className="text-white font-bold text-base tracking-tight">Live on Play Store!</h4>
-                        <p className="text-gray-400 text-xs mt-0.5 font-medium">Check out TurfPlay — my own product! 🚀</p>
+                    <div className="flex flex-col min-w-0 flex-1 text-left">
+                        <h4 className="text-white font-bold text-sm sm:text-base tracking-tight truncate">Live on Play Store!</h4>
+                        <p className="text-gray-400 text-xs mt-0.5 font-medium line-clamp-1">Check out TurfPlay — my own product! 🚀</p>
                     </div>
                     <button
                         onClick={() => setShowToast(false)}
-                        className="ml-auto text-gray-500 hover:text-white transition-colors"
+                        className="ml-auto text-gray-500 hover:text-white transition-colors p-1"
+                        aria-label="Close notification"
                     >
                         ✕
                     </button>

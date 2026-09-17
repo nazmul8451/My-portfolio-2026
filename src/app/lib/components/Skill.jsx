@@ -95,18 +95,20 @@ const Skill = () => {
     );
 
     return (
-        <div ref={sectionRef} className="relative overflow-hidden flex flex-col items-center justify-center max-w-[1400px] mx-auto text-white py-20">
+        <div ref={sectionRef} className="relative overflow-hidden flex flex-col items-center justify-center max-w-[1400px] mx-auto text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-12 w-full">
 
-            <div ref={titleRef} className="relative w-[500px]">
+            <div ref={titleRef} className="relative w-full max-w-[320px] sm:max-w-[500px] mx-auto mb-2">
                 <div className="flex justify-center">
-                    <h1 className="text-2xl sm:text-4xl mb-1 text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">MY SKILLS</h1>
+                    <h2 className="text-2xl sm:text-4xl mb-1 text-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 tracking-wider">
+                        MY SKILLS
+                    </h2>
                 </div>
-                <div className="absolute -top-5 opacity-60">
-                    <Image src={borderImge} width={500} height={0} alt="border-image"></Image>
+                <div className="w-full max-w-[300px] sm:max-w-[500px] h-[60px] sm:h-[90px] mx-auto opacity-50 flex items-center justify-center">
+                    <Image src={borderImge} width={500} height={80} className="w-full h-auto object-contain" alt="border-image" />
                 </div>
             </div>
 
-            <div className="relative mt-5 sm:mt-4 w-[250px] h-[300px] mb-10">
+            <div className="relative mt-4 w-[200px] h-[240px] sm:w-[250px] sm:h-[300px] mb-8 sm:mb-10">
                 <div
                     className="absolute inset-0 backdrop-blur-3xl"
                     style={{
@@ -119,11 +121,11 @@ const Skill = () => {
                 ></div>
             </div>
 
-            <div className="space-y-6 z-10">
+            <div className="space-y-6 z-10 w-full max-w-full overflow-hidden">
 
                 {/* Row 1 — Left scroll */}
                 <Marquee gradient={false} speed={45} pauseOnHover={true} direction="left" loop={0}>
-                    <div className="flex gap-5 px-5">
+                    <div className="flex gap-4 sm:gap-5 px-3 sm:px-5">
                         {rowOne.map((item, i) => (
                             <IconCard key={i} item={item} i={i} />
                         ))}
@@ -132,7 +134,7 @@ const Skill = () => {
 
                 {/* Row 2 — Right scroll */}
                 <Marquee gradient={false} speed={45} pauseOnHover={true} direction="right" loop={0}>
-                    <div className="flex gap-5 px-5">
+                    <div className="flex gap-4 sm:gap-5 px-3 sm:px-5">
                         {rowTwo.map((item, i) => (
                             <IconCard key={i} item={item} i={i} />
                         ))}
