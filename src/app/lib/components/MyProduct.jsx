@@ -4,308 +4,142 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { FaGooglePlay, FaApple, FaArrowRight, FaMapMarkerAlt, FaLock, FaCreditCard, FaChartLine } from "react-icons/fa";
-import turfplayCover from "../../../assets/Frame 9361 (1).png";
+import { FaGooglePlay } from "react-icons/fa";
+import { projects } from "../data/projects";
+import Magnetic from "./Magnetic";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const techStack = ["Flutter", "Dart", "GetX", "Firebase", "REST API", "Google Maps"];
+const turfplay = projects.find((p) => p.slug === "turfplay-app");
 
-const keyHighlights = [
-    {
-        icon: FaLock,
-        title: "Real-Time Slot Locks",
-        desc: "Optimistic UI locking algorithm ensuring zero double-bookings during peak hours."
-    },
-    {
-        icon: FaMapMarkerAlt,
-        title: "Geo-Radius Discovery",
-        desc: "Interactive Google Maps radius search filtering by sport, ground type & amenities."
-    },
-    {
-        icon: FaCreditCard,
-        title: "Automated Invoicing",
-        desc: "Instant digital payment checkout with QR pass generation and booking confirmations."
-    },
-    {
-        icon: FaChartLine,
-        title: "Venue Operations",
-        desc: "Manager-side scheduling tools for walk-in management and daily revenue monitoring."
-    }
+const highlights = [
+    ["0", "Double-bookings", "Optimistic slot locks"],
+    ["3+", "Sports supported", "Football · Cricket · Badminton"],
+    ["1", "Engineer", "Solo, full-cycle build"],
 ];
 
-export default function MyProduct() {
-    const sectionRef = useRef(null);
-    const badgeRef = useRef(null);
-    const titleRef = useRef(null);
-    const cardRef = useRef(null);
-    const statsRef = useRef(null);
+// Flagship product spotlight — a full-bleed green "launch poster" for TurfPlay.
+const MyProduct = () => {
+    const ref = useRef(null);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            // Header animation
-            gsap.fromTo([badgeRef.current, titleRef.current],
-                { opacity: 0, y: 30 },
+            gsap.fromTo(
+                ".tp-card",
+                { clipPath: "inset(12% 8% 12% 8% round 48px)" },
                 {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.8,
-                    stagger: 0.15,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top 80%",
-                        toggleActions: "play none none none"
-                    }
+                    clipPath: "inset(0% 0% 0% 0% round 32px)",
+                    ease: "none",
+                    scrollTrigger: { trigger: ref.current, start: "top 90%", end: "top 20%", scrub: true },
                 }
             );
-
-            // Card animation
-            gsap.fromTo(cardRef.current,
-                { opacity: 0, y: 40 },
+            gsap.fromTo(
+                ".tp-cover",
+                { yPercent: 8, rotate: 4 },
                 {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.9,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: cardRef.current,
-                        start: "top 85%",
-                        toggleActions: "play none none none"
-                    }
+                    yPercent: -8,
+                    rotate: -2,
+                    ease: "none",
+                    scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
                 }
             );
-
-            // Stats row
-            if (statsRef.current) {
-                gsap.fromTo(statsRef.current.children,
-                    { opacity: 0, y: 20 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.6,
-                        stagger: 0.1,
-                        ease: "power2.out",
-                        scrollTrigger: {
-                            trigger: statsRef.current,
-                            start: "top 90%",
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            }
-        }, sectionRef);
-
+            gsap.from(".tp-in", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.08,
+                ease: "expo.out",
+                scrollTrigger: { trigger: ".tp-card", start: "top 60%" },
+            });
+        }, ref);
         return () => ctx.revert();
     }, []);
 
+    if (!turfplay) return null;
+
     return (
-        <section ref={sectionRef} id="my-product" className="w-full relative py-20 lg:py-28 overflow-hidden">
-
-            {/* Subtle background mesh accent */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-1/3 left-1/4 w-[600px] h-[500px] bg-emerald-950/20 rounded-full blur-[160px]" />
-                <div className="absolute bottom-10 right-1/4 w-[500px] h-[400px] bg-cyan-950/20 rounded-full blur-[140px]" />
-                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-            </div>
-
-            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-
-                {/* Section Editorial Header */}
-                <div className="max-w-3xl mb-10 sm:mb-12 lg:mb-16">
-                    <div
-                        ref={badgeRef}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 backdrop-blur-md mb-4"
-                    >
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
-                        <span className="text-emerald-300 text-xs font-bold uppercase tracking-wider">
-                            My SaaS Product
-                        </span>
-                    </div>
-
-                    <div ref={titleRef}>
-                        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-3 sm:mb-4 leading-[1.15]">
-                            Solving real-world turf booking friction with{" "}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
-                                TurfPlay.
-                            </span>
-                        </h2>
-                        <p className="text-gray-400 text-xs sm:text-sm lg:text-base leading-relaxed">
-                            Conceived, architected, and built from scratch to eliminate double-booking chaos for venue owners while giving athletes instant, frictionless ground reservations.
-                        </p>
-                    </div>
+        <section ref={ref} className="relative px-2 sm:px-4 py-16 sm:py-24">
+            <div className="tp-card relative overflow-hidden rounded-[32px] bg-[#0f2a18] text-bone">
+                {/* Pitch lines */}
+                <div className="absolute inset-0 pointer-events-none opacity-[0.12]">
+                    <div className="absolute inset-6 sm:inset-10 border-2 border-white rounded-2xl" />
+                    <div className="absolute top-6 bottom-6 sm:top-10 sm:bottom-10 left-1/2 w-0.5 bg-white" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border-2 border-white" />
                 </div>
+                <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-emerald-400/20 blur-[140px]" />
 
-                {/* Main Showcase Bento Card */}
-                <div
-                    ref={cardRef}
-                    className="relative rounded-3xl border border-white/10 bg-[#0d041a]/60 backdrop-blur-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-all duration-500 hover:border-emerald-500/30"
-                >
-                    {/* Top ambient highlight gradient line */}
-                    <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-emerald-500/0 via-emerald-500/50 to-cyan-500/0" />
-
-                    <div className="grid lg:grid-cols-12 gap-0">
-
-                        {/* Left Column: Product Context & Highlights (7 Cols) */}
-                        <div className="lg:col-span-7 p-4 sm:p-8 lg:p-12 flex flex-col justify-between">
-                            <div>
-                                {/* Status & Title */}
-                                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-4">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <div className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                            Live on Google Play
-                                        </div>
-                                        <div className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                                            <FaApple className="text-xs" />
-                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                                            App Store in Review
-                                        </div>
-                                    </div>
-                                    <span className="text-xs font-mono text-purple-300 bg-purple-950/40 px-2.5 py-1 rounded-md border border-purple-500/20 font-semibold">
-                                        v2.0 Production
-                                    </span>
-                                </div>
-
-                                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mb-2">
-                                    TurfPlay — Sports Arena Booking Platform
-                                </h3>
-                                <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-6">
-                                    A dual-sided sports ecosystem: player-facing mobile application for on-demand slot discovery & checkout, coupled with automated venue scheduling backend.
-                                </p>
-
-                                {/* 2x2 Feature Grid */}
-                                <div className="grid sm:grid-cols-2 gap-3.5 mb-6 sm:mb-8">
-                                    {keyHighlights.map((item, idx) => (
-                                        <div
-                                            key={idx}
-                                            className="p-3 sm:p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-emerald-500/30 transition-colors group"
-                                        >
-                                            <div className="flex items-center gap-2.5 mb-1.5">
-                                                <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xs group-hover:bg-emerald-500/20 transition-colors flex-shrink-0">
-                                                    <item.icon />
-                                                </div>
-                                                <h4 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                                                    {item.title}
-                                                </h4>
-                                            </div>
-                                            <p className="text-gray-400 text-[11px] leading-relaxed">
-                                                {item.desc}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Tech Stack Tags */}
-                                <div className="flex flex-wrap items-center gap-1.5 mb-6 sm:mb-8">
-                                    <span className="text-xs text-gray-400 font-medium mr-1">Stack:</span>
-                                    {techStack.map((tech, i) => (
-                                        <span
-                                            key={i}
-                                            className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-gray-300"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
+                <div className="relative max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 px-6 sm:px-12 lg:px-16 py-14 sm:py-20 lg:py-24">
+                    <div className="lg:col-span-6 flex flex-col justify-between gap-12">
+                        <div>
+                            <div className="tp-in flex flex-wrap items-center gap-3 label">
+                                <span className="rounded-full bg-emerald-400 text-[#0f2a18] px-3 py-1 font-bold">My SaaS product</span>
+                                <span className="text-emerald-200/70">Live on Google Play</span>
                             </div>
+                            <h2 className="tp-in display uppercase text-[18vw] sm:text-[8rem] lg:text-[9.5rem] mt-8 text-white">
+                                Turf<span className="text-emerald-400">Play</span>
+                            </h2>
+                            <p className="tp-in serif text-3xl sm:text-4xl text-emerald-100 mt-2">Book your turf. Play your game.</p>
+                            <p className="tp-in mt-6 max-w-lg text-emerald-50/70 leading-relaxed">
+                                Conceived, architected and built solo — real-time turf booking for players, and an automated slot &amp; revenue engine for venue owners.
+                            </p>
+                        </div>
 
-                            {/* Action Buttons */}
-                            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/5">
+                        <div className="tp-in grid grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden">
+                            {highlights.map(([n, t, s]) => (
+                                <div key={t} className="bg-[#0f2a18] p-4 sm:p-5">
+                                    <div className="display text-5xl text-emerald-400">{n}</div>
+                                    <div className="mt-2 text-sm font-semibold">{t}</div>
+                                    <div className="text-xs text-emerald-50/50 mt-0.5">{s}</div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="tp-in flex flex-wrap gap-3">
+                            <Magnetic>
                                 <a
-                                    href="https://play.google.com/store/apps/details?id=com.turfplay.app&hl=en"
+                                    href={turfplay.playStore}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 sm:flex-none justify-center flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all active:scale-95 text-center min-h-[44px]"
+                                    className="inline-flex items-center gap-3 rounded-full bg-white text-[#0f2a18] px-6 py-3.5 font-semibold hover:bg-emerald-300 transition-colors"
                                 >
-                                    <FaGooglePlay className="text-base flex-shrink-0" />
-                                    <span>Download on Google Play</span>
+                                    <FaGooglePlay /> Get it on Google Play
                                 </a>
-
+                            </Magnetic>
+                            <Magnetic>
                                 <Link
                                     href="/projects/turfplay-app"
-                                    className="flex-1 sm:flex-none justify-center flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-gray-200 hover:text-white font-semibold text-xs sm:text-sm transition-all active:scale-95 text-center min-h-[44px]"
+                                    className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-semibold hover:border-white transition-colors"
                                 >
-                                    <span>View Architecture</span>
-                                    <FaArrowRight className="text-xs text-emerald-400 flex-shrink-0" />
+                                    Case study ↗
                                 </Link>
-                            </div>
+                            </Magnetic>
                         </div>
+                    </div>
 
-                        {/* Right Column: High-Res Mockup Showcase (5 Cols) */}
-                        <div className="lg:col-span-5 relative min-h-[300px] sm:min-h-[380px] lg:min-h-full bg-gradient-to-br from-emerald-950/30 via-black/40 to-transparent p-4 sm:p-6 lg:p-8 flex items-center justify-center border-t lg:border-t-0 lg:border-l border-white/10">
-                            {/* Inner subtle glow */}
-                            <div className="absolute inset-0 bg-emerald-500/5 pointer-events-none" />
-
-                            <div className="relative w-full h-full min-h-[260px] flex items-center justify-center">
-                                <Image
-                                    src={turfplayCover}
-                                    alt="TurfPlay SaaS Platform"
-                                    className="object-contain max-h-[300px] sm:max-h-[380px] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10 hover:scale-[1.02] transition-transform duration-500"
-                                    priority
-                                />
-                            </div>
-
-                            {/* Floating Architecture Badge */}
-                            <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 max-w-[calc(100%-24px)] sm:max-w-none px-3 sm:px-3.5 py-2 rounded-xl bg-[#030014]/90 backdrop-blur-md border border-emerald-500/30 text-left shadow-xl flex items-center gap-2.5 sm:gap-3">
-                                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
-                                <div>
-                                    <p className="text-[10px] uppercase font-bold tracking-wider text-emerald-300">
-                                        Multi-Venue Engine
-                                    </p>
-                                    <p className="text-[11px] text-gray-300 font-medium">
-                                        Football • Cricket • Badminton
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
+                    <div className="lg:col-span-6 flex items-center justify-center">
+                        <Link href="/projects/turfplay-app" data-cursor="Case study" className="tp-cover relative block w-full max-w-[720px] aspect-[3/2] rounded-3xl overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.5)] ring-1 ring-white/20">
+                            <Image src={turfplay.img} alt="TurfPlay app cover" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                        </Link>
                     </div>
                 </div>
 
-                {/* Bottom 3-Column Engineering Impact Metrics */}
-                <div
-                    ref={statsRef}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6"
-                >
-                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-black text-lg">
-                            0%
-                        </div>
-                        <div>
-                            <p className="text-white text-xs font-bold mb-0.5">Zero Double-Bookings</p>
-                            <p className="text-gray-400 text-[11px] leading-relaxed">
-                                Optimistic concurrency locking during high-traffic match rushes.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-black text-lg">
-                            100%
-                        </div>
-                        <div>
-                            <p className="text-white text-xs font-bold mb-0.5">Solo Full-Cycle Engineering</p>
-                            <p className="text-gray-400 text-[11px] leading-relaxed">
-                                Product design in Figma, Flutter codebase, cloud setup & store launch.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 font-mono font-black text-lg">
-                            3+
-                        </div>
-                        <div>
-                            <p className="text-white text-xs font-bold mb-0.5">Supported Sports Arenas</p>
-                            <p className="text-gray-400 text-[11px] leading-relaxed">
-                                Football 5s/7s, Cricket turf pitches, Badminton courts & indoor arenas.
-                            </p>
-                        </div>
+                {/* Ticker */}
+                <div className="relative border-t border-white/10 overflow-hidden py-4">
+                    <div className="marquee-track" style={{ "--marquee-speed": "40s" }}>
+                        {[0, 1].map((c) => (
+                            <div key={c} className="flex shrink-0" aria-hidden={c === 1}>
+                                {turfplay.tech.map((t) => (
+                                    <span key={t} className="label text-emerald-100/60 px-6 whitespace-nowrap">
+                                        {t} <span className="text-emerald-400 ml-6">●</span>
+                                    </span>
+                                ))}
+                            </div>
+                        ))}
                     </div>
                 </div>
-
             </div>
         </section>
     );
-}
+};
+
+export default MyProduct;

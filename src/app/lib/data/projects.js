@@ -16,6 +16,7 @@ import turfplayCover from '../../../assets/Frame 9361 (1).png';
 export const projects = [
     {
         slug: "beancraft-coffee",
+        accent: "#c8834a",
         title: "BeanCraft Coffee App",
         category: "Mobile App",
         featured: true,
@@ -33,6 +34,7 @@ export const projects = [
     },
     {
         slug: "pokemon-scanner",
+        accent: "#f4c430",
         title: "Pokémon Card Scanner",
         category: "AI & Collector Tool",
         featured: true,
@@ -50,6 +52,7 @@ export const projects = [
     },
     {
         slug: "djarna-marketplace",
+        accent: "#d9a441",
         title: "Djarna — Multi-Vendor Marketplace",
         category: "E-Commerce / Mobile App",
         featured: true,
@@ -83,6 +86,7 @@ export const projects = [
     },
     {
         slug: "turfplay-app",
+        accent: "#2fbf5b",
         title: "TurfPlay — On-Demand Sports Turf Booking SaaS",
         category: "SaaS Platform / Mobile App",
         featured: true,
@@ -113,6 +117,7 @@ export const projects = [
     },
     {
         slug: "event-discovery",
+        accent: "#e8457c",
         title: "Gathering — Event Discovery & Social",
         category: "Mobile App / Social",
         featured: true,
@@ -132,6 +137,7 @@ export const projects = [
     },
     {
         slug: "photopia-marketplace",
+        accent: "#7c5cff",
         title: "Photopia - Moment Marketplace",
         category: "Platform",
         desc: "A dedicated marketplace for photographers to showcase and sell their captured moments.",
@@ -148,6 +154,7 @@ export const projects = [
     },
     {
         slug: "clipframe-scheduler",
+        accent: "#ff4d1c",
         title: "ClipFrame - Social Scheduler",
         category: "Social Media / Utility",
         desc: "Advanced social media management app for scheduling posts, reels, and stories. Features built-in photo/video editing powered by FFmpeg.",
@@ -164,6 +171,7 @@ export const projects = [
     },
     {
         slug: "online-grocery",
+        accent: "#3fbf74",
         title: "Online Grocery App",
         category: "E-Commerce",
         desc: "A modern grocery delivery app featuring a smooth browsing experience, cart management, and order tracking.",
@@ -180,6 +188,7 @@ export const projects = [
     },
     {
         slug: "task-manager",
+        accent: "#3b82f6",
         title: "Task Manager Pro",
         category: "Productivity",
         desc: "Efficient task management solution with GetX state management for real-time updates and seamless UX.",
@@ -196,6 +205,7 @@ export const projects = [
     },
     {
         slug: "ai-chatbot",
+        accent: "#19d3c5",
         title: "AI Chat Bot",
         category: "Artificial Intelligence",
         desc: "Smart conversational AI interface with typing animations and real-time response handling.",
@@ -212,6 +222,7 @@ export const projects = [
     },
     {
         slug: "meditation-app",
+        accent: "#9b87f5",
         title: "Meditation App",
         category: "Health & Wellness",
         desc: "Calming meditation app with audio playback, minimalist UI, and progress tracking features.",
@@ -228,6 +239,7 @@ export const projects = [
     },
     {
         slug: "sqlite-crud",
+        accent: "#4fa3d1",
         title: "SQLite CRUD App",
         category: "Database Tool",
         desc: "Robust local database management app demonstrating CRUD operations with offline retention.",
@@ -243,3 +255,11 @@ export const projects = [
         live: "#",
     },
 ];
+
+export const isProjectLive = (p) => Boolean(p.isLive || p.appStore || p.playStore || (p.live && p.live !== "#"));
+
+// "Djarna — Multi-Vendor Marketplace" -> ["Djarna", "Multi-Vendor Marketplace"]
+export const splitTitle = (title) => {
+    const [name, ...rest] = title.split(/\s+[—-]\s+/);
+    return [name, rest.join(" — ")];
+};
