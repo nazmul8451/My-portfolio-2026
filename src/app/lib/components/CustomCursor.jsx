@@ -1,98 +1,76 @@
 "use client";
-import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import React, { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 
+// Elements can set data-cursor="View" (or any short word) to show a labelled cursor.
 const CustomCursor = () => {
-    const cursorX = useMotionValue(-100);
-    const cursorY = useMotionValue(-100);
-    const [isVisible, setIsVisible] = useState(false);
+    const x = useMotionValue(-100);
+    const y = useMotionValue(-100);
+    const ringX = useSpring(x, { damping: 30, stiffness: 300, mass: 0.5 });
+    const ringY = useSpring(y, { damping: 30, stiffness: 300, mass: 0.5 });
 
-    const springConfig = { damping: 25, stiffness: 700 };
-    const cursorXSpring = useSpring(cursorX, springConfig);
-    const cursorYSpring = useSpring(cursorY, springConfig);
-
-    const [cursorVariant, setCursorVariant] = useState("default");
-
-    useEffect(() => {
-        const mouseMove = (e) => {
-            cursorX.set(e.clientX);
-            cursorY.set(e.clientY);
-            setIsVisible(true);
-        };
-
-        window.addEventListener("mousemove", mouseMove);
-
-        return () => {
-            window.removeEventListener("mousemove", mouseMove);
-        };
-    }, [cursorX, cursorY]);
+    const [visible, setVisible] = useState(false);
+    const [mode, setMode] = useState("default");
+    const [label, setLabel] = useState("");
 
     useEffect(() => {
-        const handleMouseEnter = () => setCursorVariant("text");
-        const handleMouseLeave = () => setCursorVariant("default");
-
-        const updateListeners = () => {
-            const elements = document.querySelectorAll("a, button, h1, h2, span, p, input, textarea, .hover-trigger");
-            elements.forEach((el) => {
-                el.addEventListener("mouseenter", handleMouseEnter);
-                el.addEventListener("mouseleave", handleMouseLeave);
-            });
-            return elements;
-        }
-
-        const elements = updateListeners();
-
-        // MutationObserver to handle dynamic content (optional but good for SPAs)
-        const observer = new MutationObserver(updateListeners);
-        observer.observe(document.body, { childList: true, subtree: true });
-
-        return () => {
-            elements.forEach((el) => {
-                el.removeEventListener("mouseenter", handleMouseEnter);
-                el.removeEventListener("mouseleave", handleMouseLeave);
-            });
-            observer.disconnect();
+        const move = (e) => {
+            x.set(e.clientX);
+            y.set(e.clientY);
+            setVisible(true);
         };
-    }, []);
+        const over = (e) => {
+            const labelled = e.target.closest?.("[data-cursor]");
+            if (labelled) {
+                setMode("label");
+                setLabel(labelled.getAttribute("data-cursor"));
+                return;
+            }
+            if (e.target.closest?.("a, button, input, textarea, [role=button]")) {
+                setMode("hover");
+                return;
+            }
+            setMode("default");
+        };
+        const leave = () => setVisible(false);
 
-    const variants = {
-        default: {
-            height: 32,
-            width: 32,
-            backgroundColor: "rgba(147, 51, 234, 0.3)",
-            border: "1px solid rgba(168, 85, 247, 0.5)",
-            x: -16,
-            y: -16,
-            transition: {
-                type: "spring",
-                mass: 0.6
-            }
-        },
-        text: {
-            height: 80,
-            width: 80,
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            mixBlendMode: "difference",
-            x: -40,
-            y: -40,
-            transition: {
-                type: "spring",
-                mass: 0.6
-            }
-        }
-    };
+        window.addEventListener("mousemove", move);
+        document.addEventListener("mouseover", over);
+        document.addEventListener("mouseleave", leave);
+        return () => {
+            window.removeEventListener("mousemove", move);
+            document.removeEventListener("mouseover", over);
+            document.removeEventListener("mouseleave", leave);
+        };
+    }, [x, y]);
+
+    const size = mode === "label" ? 96 : mode === "hover" ? 56 : 34;
 
     return (
-        <motion.div
-            className={`fixed top-0 left-0 rounded-full pointer-events-none z-[9999] hidden lg:block transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-            style={{
-                translateX: cursorXSpring,
-                translateY: cursorYSpring,
-            }}
-            variants={variants}
-            animate={cursorVariant}
-        />
+        <div className={`hidden lg:block pointer-events-none fixed inset-0 z-[9999] transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
+            {/* Ring */}
+            <motion.div
+                className="fixed top-0 left-0 rounded-full border flex items-center justify-center"
+                style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
+                animate={{
+                    width: size,
+                    height: size,
+                    backgroundColor: mode === "label" ? "#ff4d1c" : "rgba(242,237,228,0)",
+                    borderColor: mode === "default" ? "rgba(242,237,228,0.35)" : "rgba(255,77,28,0.9)",
+                }}
+                transition={{ type: "spring", damping: 22, stiffness: 260 }}
+            >
+                {mode === "label" && (
+                    <span className="label text-ink font-bold text-[0.65rem]">{label}</span>
+                )}
+            </motion.div>
+            {/* Dot */}
+            <motion.div
+                className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-ember"
+                style={{ x, y, translateX: "-50%", translateY: "-50%" }}
+                animate={{ scale: mode === "label" ? 0 : 1 }}
+            />
+        </div>
     );
 };
 

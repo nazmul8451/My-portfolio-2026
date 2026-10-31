@@ -1,31 +1,31 @@
 "use client"
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { Geist, Geist_Mono, Preahvihear } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { ContextProvider } from "@/context/ContextProvider";
 import CustomCursor from "./lib/components/CustomCursor";
 import CodeProtection from "./lib/components/CodeProtection";
+import Preloader from "./lib/components/Preloader";
 import { ReactLenis, useLenis } from "@studio-freight/react-lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const preahvihear = Preahvihear({
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
   weight: "400",
-  style: "normal",
-  variable: "--font-preahvihear",
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
@@ -99,15 +99,22 @@ const ScrollManager = () => {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${preahvihear.variable}`}>
-      <body className="antialiased font-sans bg-[#0a0213] text-gray-100 selection:bg-purple-500/30 selection:text-purple-200 select-none">
-        <ReactLenis root>
+    <html lang="en" className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}>
+      <head>
+        <title>Nazmul Islam Rimon — Flutter Developer</title>
+        <meta name="description" content="Nazmul Islam Rimon is a Flutter developer from Dhaka building fast, beautiful cross-platform apps — live on Google Play and the App Store." />
+        <meta name="theme-color" content="#0c0b0a" />
+        <meta property="og:title" content="Nazmul Islam Rimon — Flutter Developer" />
+        <meta property="og:description" content="Cross-platform mobile apps, crafted with obsession. TurfPlay, Djarna, Gathering and more." />
+      </head>
+      <body className="antialiased font-sans bg-ink text-bone select-none">
+        <ReactLenis root options={{ lerp: 0.09 }}>
           <ScrollManager />
           <CodeProtection />
-          <ContextProvider>
-            <CustomCursor />
-            {children}
-          </ContextProvider>
+          <Preloader />
+          <CustomCursor />
+          <div className="grain" aria-hidden />
+          {children}
         </ReactLenis>
       </body>
     </html>
