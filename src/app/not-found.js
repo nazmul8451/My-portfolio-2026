@@ -4,19 +4,20 @@ import Link from "next/link";
 
 const NotFound = () => {
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#0a0213] to-[#1a0b2e] text-white px-4">
-            <div className="max-w-[1500px] w-full text-center rounded-lg p-10 bg-black/50 backdrop-blur-lg shadow-lg">
-                <h1 className="text-6xl md:text-8xl font-bold mb-6">404</h1>
-                <h2 className="text-2xl md:text-4xl font-semibold mb-4">Oops! Page Not Found</h2>
-                <p className="text-gray-300 mb-8">
-                    The page you are looking for doesn’t exist or has been moved.
-                </p>
-                <Link href="/">
-                    <button className="px-8 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg text-white font-semibold transition-colors">
-                        Go Back Home
-                    </button>
-                </Link>
+        <div className="relative min-h-screen bg-ink text-bone flex flex-col items-center justify-center overflow-hidden px-4 text-center">
+            <div className="absolute inset-0 grid place-items-center pointer-events-none" aria-hidden>
+                <span className="display text-[45vw] text-stroke opacity-10">404</span>
             </div>
+            <p className="relative label text-ash">Error 404 — page not found</p>
+            <h1 className="relative display uppercase text-6xl sm:text-8xl mt-6">
+                Lost in
+                <br />
+                <span className="serif normal-case text-ember">the scroll.</span>
+            </h1>
+            <p className="relative text-ash mt-6 max-w-md">The page you&apos;re looking for doesn&apos;t exist or has been moved.</p>
+            <Link href="/" className="relative mt-10 rounded-full bg-ember text-ink px-7 py-3.5 font-semibold hover:bg-bone transition-colors">
+                Take me home ↗
+            </Link>
         </div>
     );
 };

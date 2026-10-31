@@ -1,116 +1,108 @@
 "use client";
-import Image from "next/image";
-import React, { useEffect, useRef } from "react";
-import { FaFacebook, FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-import logo from "./../../../assets/Letter-R-Logo-Template-Design-icon-Graphics-9132151-1-1-580x387-removebg-preview.png";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { useLenis } from "@studio-freight/react-lenis";
+import { navLinks, site } from "../data/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
-    const footerRef = useRef(null);
+    const ref = useRef(null);
+    const lenis = useLenis();
+    const [time, setTime] = useState("");
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo(".footer-col",
-                { opacity: 0, y: 30 },
-                {
-                    opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: footerRef.current,
-                        start: "top 90%",
-                    }
-                }
-            );
-        }, footerRef);
+        const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: site.timezone });
+        const tick = () => setTime(fmt.format(new Date()));
+        tick();
+        const id = setInterval(tick, 1000);
 
-        return () => ctx.revert();
+        const ctx = gsap.context(() => {
+            gsap.from(".ft-letter", {
+                yPercent: 100,
+                duration: 1.2,
+                ease: "expo.out",
+                stagger: 0.06,
+                scrollTrigger: { trigger: ".ft-word", start: "top 95%" },
+            });
+        }, ref);
+
+        return () => {
+            clearInterval(id);
+            ctx.revert();
+        };
     }, []);
 
+    const toTop = () => (lenis ? lenis.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: "smooth" }));
+
     return (
-        <div ref={footerRef} className="mt-[50px] w-full overflow-hidden">
-            <footer className="bg-[#120722] text-gray-300 py-12 px-4 sm:px-6 lg:px-12 border-t border-purple-500/10">
-                <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-start">
-
-                    <div className="footer-col sm:col-span-2 lg:col-span-1 flex flex-col items-start">
-                        <Image src={logo} width={100} height={40} className="w-[80px] h-auto object-contain" alt="logo" />
-                        <p className="text-sm text-gray-400 mt-2 max-w-xs">
-                            Building beautiful, high-performance Flutter mobile apps.
+        <footer ref={ref} className="relative overflow-hidden bg-ember text-ink rounded-t-[32px] sm:rounded-t-[48px] mt-10">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-16 sm:pt-20">
+                <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
+                    <div className="col-span-2 md:col-span-5">
+                        <p className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight max-w-md">
+                            Got an idea? <span className="serif">Let&apos;s ship it</span> to every pocket.
                         </p>
+                        <a href={`mailto:${site.email}`} className="mt-6 inline-block text-lg font-semibold link-line">
+                            {site.email}
+                        </a>
                     </div>
 
-                    <div className="footer-col">
-                        <h3 className="text-white font-semibold mb-3 text-sm sm:text-base">About</h3>
-                        <ul className="space-y-2 text-xs sm:text-sm">
-                            <li>Flutter App Developer</li>
-                            <li>Passionate about UI/UX</li>
-                            <li>Cross-Platform Expertise</li>
-                            <li>Continuous Learner</li>
+                    <div className="md:col-span-2">
+                        <div className="label text-ink/60 mb-4">Menu</div>
+                        <ul className="space-y-1.5">
+                            {navLinks.map((l) => (
+                                <li key={l.hash}>
+                                    <Link href={`/${l.hash}`} className="link-line font-medium">
+                                        {l.label}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    <div className="footer-col">
-                        <h3 className="text-white font-semibold mb-3 text-sm sm:text-base">Projects</h3>
-                        <ul className="space-y-2 text-xs sm:text-sm">
-                            <li>Flutter E-Commerce App</li>
-                            <li>Chat & Messaging App</li>
-                            <li>Task Management App</li>
-                            <li>Portfolio App</li>
+                    <div className="md:col-span-2">
+                        <div className="label text-ink/60 mb-4">Explore</div>
+                        <ul className="space-y-1.5 font-medium">
+                            <li><Link href="/projects" className="link-line">All projects</Link></li>
+                            <li><Link href="/projects?filter=live" className="link-line">Live apps</Link></li>
+                            <li><Link href="/projects/turfplay-app" className="link-line">TurfPlay SaaS</Link></li>
+                            <li><a href={site.cv} target="_blank" rel="noopener noreferrer" className="link-line">Résumé ↗</a></li>
                         </ul>
                     </div>
 
-                    <div className="footer-col">
-                        <h3 className="text-white font-semibold mb-3 text-sm sm:text-base">Services</h3>
-                        <ul className="space-y-2 text-xs sm:text-sm">
-                            <li>Flutter App Development</li>
-                            <li>UI/UX Design in Flutter</li>
-                            <li>Firebase Integration</li>
-                            <li>App Deployment & Maintenance</li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-col">
-                        <h3 className="text-white font-semibold mb-3 text-sm sm:text-base">Contact</h3>
-                        <ul className="space-y-2 text-xs sm:text-sm">
-                            <li className="break-all">rimon1234567@gmail.com</li>
-                            <li>
-                                <a href="#contact" className="hover:text-purple-400 transition">
-                                    Hire for Projects
+                    <div className="md:col-span-3 flex flex-col md:items-end gap-4">
+                        <div className="label text-ink/60">Local time · Dhaka</div>
+                        <div className="display text-4xl tabular-nums">{time}</div>
+                        <div className="flex gap-2">
+                            {site.socials.map((s) => (
+                                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-ink/30 px-4 py-2 text-sm font-semibold hover:bg-ink hover:text-ember transition-colors">
+                                    {s.label}
                                 </a>
-                            </li>
-                            <li>Collaborate on Open Source</li>
-                            <li>Let’s Build Together</li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-col sm:col-span-2 lg:col-span-1 flex sm:justify-start lg:justify-end items-center gap-5 mt-2 lg:mt-0">
-                        <a
-                            href="https://linkedin.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500 hover:bg-purple-600/30 text-lg transition-all"
-                            aria-label="LinkedIn"
-                        >
-                            <FaLinkedin />
-                        </a>
-                        <a
-                            href="https://www.facebook.com/rimon.islam.232860"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-500 hover:bg-purple-600/30 text-lg transition-all"
-                            aria-label="Facebook"
-                        >
-                            <FaFacebook />
-                        </a>
+                            ))}
+                        </div>
                     </div>
                 </div>
 
-                <div className="border-t border-gray-700 mt-8 pt-5 text-center text-sm text-gray-500">
-                    © {new Date().getFullYear()} rimon.dev — All rights reserved.
+                <div className="mt-14 flex items-center justify-between label text-ink/70 border-t border-ink/20 pt-5">
+                    <span>© {new Date().getFullYear()} Nazmul Islam Rimon</span>
+                    <button onClick={toTop} className="flex items-center gap-2 hover:text-ink">
+                        Back to top <span className="grid place-items-center w-7 h-7 rounded-full bg-ink text-ember">↑</span>
+                    </button>
                 </div>
-            </footer>
-        </div>
+            </div>
+
+            {/* Giant wordmark */}
+            <div className="ft-word display uppercase text-[30vw] leading-[0.78] text-center whitespace-nowrap -mb-[0.06em] mt-6 select-none" aria-hidden>
+                {"Rimon".split("").map((c, i) => (
+                    <span key={i} className="inline-block overflow-hidden align-bottom">
+                        <span className="ft-letter inline-block">{c}</span>
+                    </span>
+                ))}
+            </div>
+        </footer>
     );
 };
 

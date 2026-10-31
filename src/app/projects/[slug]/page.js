@@ -1,224 +1,234 @@
 "use client";
-import React, { use, useState, useEffect } from "react";
+import React, { use, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaApple, FaGooglePlay } from "react-icons/fa";
-import { projects } from "@/app/lib/data/projects";
+import { motion } from "motion/react";
+import { FaApple, FaGooglePlay } from "react-icons/fa";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { projects, isProjectLive, splitTitle } from "@/app/lib/data/projects";
 import Navbar from "@/app/lib/components/Navbar";
 import Footer from "@/app/lib/components/Footer";
+import Magnetic from "@/app/lib/components/Magnetic";
+import { site } from "@/app/lib/data/site";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ease = [0.16, 1, 0.3, 1];
 
 export default function ProjectDetails({ params }) {
     const { slug } = use(params);
-    const [showToast, setShowToast] = useState(false);
+    const rootRef = useRef(null);
 
-    const project = projects.find((p) => p.slug === slug);
+    const index = projects.findIndex((p) => p.slug === slug);
+    const project = projects[index];
 
-    const handleLiveClick = (e, live) => {
-        if (live === "#") {
-            e.preventDefault();
-            setShowToast(true);
-            setTimeout(() => setShowToast(false), 5000);
-        }
-    };
+    useEffect(() => {
+        if (!project) return;
+        const ctx = gsap.context(() => {
+            gsap.fromTo(".pd-cover img", { scale: 1.25 }, {
+                scale: 1,
+                ease: "none",
+                scrollTrigger: { trigger: ".pd-cover", start: "top bottom", end: "bottom top", scrub: true },
+            });
+            gsap.from(".pd-feature", {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "expo.out",
+                stagger: 0.08,
+                scrollTrigger: { trigger: ".pd-features", start: "top 80%" },
+            });
+        }, rootRef);
+        return () => ctx.revert();
+    }, [project]);
 
-    const handleBack = (e) => {
-        e.preventDefault();
-        if (typeof window !== "undefined") {
-            if (window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.href = "/#project";
-            }
-        }
-    };
-
-   if (!project) {
+    if (!project) {
         return (
-            <div className="bg-[#0a0213] text-white min-h-screen flex flex-col justify-between">
+            <div className="bg-ink text-bone min-h-screen flex flex-col">
                 <Navbar />
-                <div className="max-w-md mx-auto text-center py-20 px-6">
-                    <h2 className="text-4xl font-extrabold text-purple-400 mb-4">Project Not Found</h2>
-                    <p className="text-gray-400 mb-8">The project you are looking for does not exist or has been moved.</p>
-                    <Link href="/#project" className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3 rounded-xl text-white font-semibold hover:shadow-lg hover:shadow-purple-500/25 transition-all">
-                        <FaArrowLeft /> Back to Showcase
-                    </Link>
+                <div className="flex-1 grid place-items-center text-center px-6 py-40">
+                    <div>
+                        <p className="label text-ash">Error 404</p>
+                        <h1 className="display uppercase text-7xl sm:text-9xl mt-4">Not <span className="serif normal-case text-ember">found</span></h1>
+                        <p className="text-ash mt-6">This project doesn&apos;t exist or has moved.</p>
+                        <Link href="/projects" className="mt-8 inline-block rounded-full bg-ember text-ink px-6 py-3 font-semibold">
+                            Back to the archive
+                        </Link>
+                    </div>
                 </div>
                 <Footer />
             </div>
         );
     }
- 
+
+    const [name, subtitle] = splitTitle(project.title);
+    const live = isProjectLive(project);
+    const accent = project.accent || "#ff4d1c";
+    const next = projects[(index + 1) % projects.length];
+    const [nextName] = splitTitle(next.title);
+    const liveUrl = project.live && project.live !== "#" ? project.live : null;
+
+    const meta = [
+        ["Role", "Design & Flutter engineering"],
+        ["Category", project.category],
+        ["Platform", "Android · iOS"],
+        ["Status", live ? "● Live on store" : "Case study"],
+    ];
+
     return (
-        <div className="bg-[#0a0213] text-white min-h-screen flex flex-col justify-between">
+        <div ref={rootRef} className="bg-ink text-bone min-h-screen overflow-x-clip" style={{ "--accent": accent }}>
             <Navbar />
 
-            {/* Main Content */}
-            <main className="flex-grow max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
-                {/* Back button */}
-                <Link
-                    href="/#project"
-                    className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium text-xs sm:text-sm transition-all mb-8 sm:mb-10 group cursor-pointer"
-                >
-                    <span className="transform group-hover:-translate-x-1.5 transition-transform duration-300">
-                        <FaArrowLeft />
-                    </span>
-                    Back to Projects
-                </Link>
-
-                {/* Details Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    {/* Left: Image & Main Description */}
-                    <div className="lg:col-span-8 space-y-8">
-                        {/* Cover Image */}
-                        <div className="relative h-[300px] sm:h-[450px] w-full rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(168,85,247,0.15)] group">
-                            <Image
-                                src={project.img}
-                                alt={project.title}
-                                fill
-                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                priority
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0213] via-transparent to-transparent opacity-60" />
-                        </div>
-
-                        {/* Title & Category Badge */}
-                        <div className="space-y-4">
-                            <div className="inline-block px-4 py-1.5 rounded-full bg-purple-950/80 backdrop-blur-md border border-purple-500/30 text-xs font-semibold text-purple-300 uppercase tracking-wider">
-                                {project.category}
-                            </div>
-                            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-200 to-cyan-400 leading-tight break-words">
-                                {project.title}
-                            </h1>
-                        </div>
-
-                        {/* Detailed Overview */}
-                        <div className="bg-white/5 border border-white/10 p-8 rounded-3xl space-y-4">
-                            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_10px_#a855f7]" />
-                                About the Project
-                            </h2>
-                            <p className="text-gray-300 text-base leading-relaxed">
-                                {project.longDesc}
-                            </p>
-                        </div>
-
-                        {/* Key Features */}
-                        <div className="bg-white/5 border border-white/10 p-8 rounded-3xl space-y-4">
-                            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_10px_#a855f7]" />
-                                Key Features
-                            </h2>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                {project.features.map((feat, index) => (
-                                    <li key={index} className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed">
-                                        <span className="text-purple-400 mt-1 font-bold">✦</span>
-                                        <span>{feat}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+            <main>
+                {/* Header */}
+                <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-36 sm:pt-44">
+                    <div className="flex items-center justify-between label text-ash">
+                        <Link href="/projects" className="link-line">← All projects</Link>
+                        <span>
+                            No. {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                        </span>
                     </div>
 
-                    {/* Right: Tech Stack & CTA Sidebar */}
-                    <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-8">
-                        {/* Action Buttons Box */}
-                        <div className="bg-white/5 border border-white/10 p-8 rounded-3xl space-y-6 shadow-[0_0_30px_rgba(168,85,247,0.05)]">
-                            <h3 className="text-xl font-bold text-white mb-2">Project Links</h3>
-                            <div className="flex flex-col gap-4">
-                                {project.appStore && (
-                                    <a
-                                        href={project.appStore}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-gray-900 via-gray-800 to-black hover:from-gray-800 hover:to-gray-700 border border-white/20 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] transition-all active:scale-95 text-center group"
-                                    >
-                                        <FaApple className="text-xl text-white group-hover:scale-110 transition-transform" />
-                                        <span>App Store</span>
-                                    </a>
-                                )}
-                                {project.playStore && (
-                                    <a
-                                        href={project.playStore}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-lg hover:shadow-emerald-500/25 transition-all active:scale-95 text-center group"
-                                    >
-                                        <FaGooglePlay className="text-lg text-white group-hover:scale-110 transition-transform" />
-                                        <span>Google Play</span>
-                                    </a>
-                                )}
-                                {project.live && (!project.appStore && !project.playStore) && (
-                                    <a
-                                        href={project.live}
-                                        onClick={(e) => handleLiveClick(e, project.live)}
-                                        className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 px-5 py-4 rounded-2xl text-white font-semibold text-sm hover:shadow-lg hover:shadow-purple-500/25 transition-all active:scale-95 text-center"
-                                    >
-                                        <FaExternalLinkAlt /> Live Demo
-                                    </a>
-                                )}
-                                {project.github && (
-                                    <a
-                                        href={project.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-full flex items-center justify-center gap-2.5 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 px-5 py-4 rounded-2xl text-white font-semibold text-sm transition-all active:scale-95 text-center"
-                                    >
-                                        <FaGithub className="text-lg" /> Source Code
-                                    </a>
-                                )}
-                                <a
-                                    href="/#project"
-                                    onClick={handleBack}
-                                    className="w-full flex items-center justify-center gap-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 px-5 py-4 rounded-2xl text-purple-300 hover:text-white font-semibold text-sm transition-all duration-300 active:scale-95 text-center cursor-pointer"
-                                >
-                                    <FaArrowLeft className="text-sm" /> Back to Projects
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Tech Stack Box */}
-                        <div className="bg-white/5 border border-white/10 p-8 rounded-3xl space-y-4">
-                            <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-                                Technologies Used
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                                {project.tech.map((tech, index) => (
-                                    <span
-                                        key={index}
-                                        className="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-gray-300 hover:border-purple-500/40 hover:bg-purple-950/20 transition-all duration-300 uppercase tracking-wider"
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </main>
-
-            {/* Toast Notification */}
-            <div className={`fixed bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 lg:left-auto lg:right-10 lg:translate-x-0 z-[100] transition-all duration-500 transform ${showToast ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
-                <div className="bg-[#030014]/90 backdrop-blur-xl border border-purple-500/30 px-4 sm:px-6 py-3.5 sm:py-4 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.3)] flex items-center gap-3 sm:gap-5 w-[calc(100vw-32px)] max-w-md sm:w-auto">
-                    <div className="relative flex-shrink-0">
-                        <div className="absolute inset-0 bg-purple-500 blur-lg opacity-40 animate-pulse"></div>
-                        <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center border border-white/20 shadow-inner">
-                            <FaExternalLinkAlt className="text-white text-lg sm:text-xl" />
-                        </div>
-                    </div>
-                    <div className="flex flex-col min-w-0 flex-1 text-left">
-                        <h4 className="text-white font-bold text-sm sm:text-base tracking-tight truncate">Deployment in Progress</h4>
-                        <p className="text-gray-400 text-xs mt-0.5 font-medium line-clamp-1">Coming soon to App Store & Play Store!</p>
-                    </div>
-                    <button
-                        onClick={() => setShowToast(false)}
-                        className="ml-auto text-gray-500 hover:text-white transition-colors p-1"
-                        aria-label="Close notification"
+                    <motion.h1
+                        initial={{ y: 100, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ duration: 1.2, ease }}
+                        className="display uppercase text-[17vw] lg:text-[11vw] mt-10 leading-[0.82] break-words"
                     >
-                        ✕
-                    </button>
-                </div>
-            </div>
+                        {name}
+                    </motion.h1>
+                    {subtitle && (
+                        <motion.p
+                            initial={{ y: 40, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ duration: 1, delay: 0.15, ease }}
+                            className="serif text-3xl sm:text-5xl mt-3"
+                            style={{ color: accent }}
+                        >
+                            {subtitle}
+                        </motion.p>
+                    )}
+
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 1, delay: 0.35 }}
+                        className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border-y border-line"
+                    >
+                        {meta.map(([k, v]) => (
+                            <div key={k} className="bg-ink py-5 pr-4">
+                                <div className="label text-ash">{k}</div>
+                                <div className={`mt-2 ${k === "Status" && live ? "text-emerald-400" : ""}`}>{v}</div>
+                            </div>
+                        ))}
+                    </motion.div>
+                </section>
+
+                {/* Cover */}
+                <motion.section
+                    initial={{ clipPath: "inset(20% 10% 20% 10% round 40px)" }}
+                    animate={{ clipPath: "inset(0% 0% 0% 0% round 28px)" }}
+                    transition={{ duration: 1.6, delay: 0.2, ease }}
+                    className="pd-cover relative mx-2 sm:mx-4 mt-12 aspect-[16/10] sm:aspect-[16/8] overflow-hidden rounded-[28px]"
+                    style={{ background: accent }}
+                >
+                    <Image src={project.img} alt={`${project.title} cover`} fill priority sizes="100vw" className="object-cover" />
+                </motion.section>
+
+                {/* Overview */}
+                <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-24 sm:py-32 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <div className="lg:col-span-4">
+                        <div className="label text-ash">
+                            <span style={{ color: accent }}>(01)</span> — Overview
+                        </div>
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            {project.playStore && (
+                                <Magnetic>
+                                    <a href={project.playStore} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-bone text-ink px-5 py-3 font-semibold hover:bg-[var(--accent)] transition-colors">
+                                        <FaGooglePlay /> Google Play
+                                    </a>
+                                </Magnetic>
+                            )}
+                            {project.appStore && (
+                                <Magnetic>
+                                    <a href={project.appStore} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-bone text-ink px-5 py-3 font-semibold hover:bg-[var(--accent)] transition-colors">
+                                        <FaApple /> App Store
+                                    </a>
+                                </Magnetic>
+                            )}
+                            {liveUrl && !project.playStore && !project.appStore && (
+                                <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-bone text-ink px-5 py-3 font-semibold">
+                                    Visit live ↗
+                                </a>
+                            )}
+                            {!live && (
+                                <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Demo request: ${project.title}`)}`} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-semibold hover:border-bone transition-colors">
+                                    Request a demo ↗
+                                </a>
+                            )}
+                        </div>
+                    </div>
+                    <div className="lg:col-span-8">
+                        <p className="text-2xl sm:text-4xl leading-[1.2] tracking-tight font-medium">{project.longDesc}</p>
+                    </div>
+                </section>
+
+                {/* Features */}
+                <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pb-24 sm:pb-32">
+                    <div className="label text-ash mb-10">
+                        <span style={{ color: accent }}>(02)</span> — Key features
+                    </div>
+                    <div className="pd-features border-t border-line">
+                        {project.features.map((f, i) => {
+                            const [head, ...rest] = f.split(": ");
+                            return (
+                                <div key={i} className="pd-feature group grid grid-cols-12 gap-4 py-7 sm:py-9 border-b border-line">
+                                    <span className="col-span-2 sm:col-span-1 label text-ash pt-2">{String(i + 1).padStart(2, "0")}</span>
+                                    <div className="col-span-10 sm:col-span-11 lg:grid lg:grid-cols-11 lg:gap-4">
+                                        <h3 className="lg:col-span-5 text-2xl sm:text-3xl font-semibold tracking-tight transition-colors group-hover:text-[var(--accent)]">
+                                            {rest.length ? head : f}
+                                        </h3>
+                                        {rest.length > 0 && <p className="lg:col-span-6 text-ash mt-2 lg:mt-1 leading-relaxed">{rest.join(": ")}</p>}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    <div className="mt-20">
+                        <div className="label text-ash mb-6">
+                            <span style={{ color: accent }}>(03)</span> — Built with
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            {project.tech.map((t) => (
+                                <span key={t} className="rounded-full border border-line px-5 py-2.5 text-lg hover:border-[var(--accent)] transition-colors">
+                                    {t}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Next project */}
+                <Link
+                    href={`/projects/${next.slug}`}
+                    data-cursor="Next"
+                    className="group relative block overflow-hidden mx-2 sm:mx-4 rounded-[28px] mb-10"
+                    style={{ background: next.accent }}
+                >
+                    <div className="absolute inset-0 bg-ink transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-translate-y-full border border-line rounded-[28px]" />
+                    <div className="relative px-6 sm:px-12 py-16 sm:py-24 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                        <div>
+                            <div className="label text-ash group-hover:text-ink/60 transition-colors">Next project</div>
+                            <div className="display uppercase text-[14vw] sm:text-[9vw] leading-[0.85] mt-4 transition-colors group-hover:text-ink">{nextName}</div>
+                        </div>
+                        <span className="grid place-items-center w-20 h-20 rounded-full bg-bone text-ink text-3xl transition-transform duration-500 group-hover:rotate-45 group-hover:bg-ink group-hover:text-bone">
+                            ↗
+                        </span>
+                    </div>
+                </Link>
+            </main>
 
             <Footer />
         </div>
