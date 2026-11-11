@@ -59,29 +59,15 @@ const Contact = () => {
 
     return (
         <section ref={ref} className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-24 sm:py-36">
-            <div className="flex items-center justify-between label text-ash mb-10">
-                <span>
-                    <span className="text-ember">(05)</span> — Contact
-                </span>
-                <span className="hidden sm:block">Usually replies within 24h</span>
-            </div>
-
             <h2 className="display uppercase text-[15vw] lg:text-[11.5vw] leading-[0.85]">
-                <span className="ct-line block overflow-hidden"><span className="block">Let&apos;s build</span></span>
-                <span className="ct-line block overflow-hidden pb-[0.08em]">
-                    <span className="flex items-center gap-[0.15em]">
-                        <span className="serif normal-case text-ember">something</span>
-                        <span className="inline-block w-[0.7em] h-[0.7em] rounded-full bg-ember spin-slow grid place-items-center text-ink text-[0.35em]">✺</span>
-                    </span>
-                </span>
-                <span className="ct-line block overflow-hidden"><span className="block text-stroke">great.</span></span>
+                <span className="ct-line block overflow-hidden"><span className="block">Contact</span></span>
             </h2>
 
             <div className="ct-grid mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-14">
                 {/* Direct */}
                 <div className="lg:col-span-5 flex flex-col gap-10">
                     <div className="ct-fade">
-                        <div className="label text-ash mb-3">Drop a line</div>
+                        <div className="label text-ash mb-3">Email</div>
                         <Magnetic strength={0.15}>
                             <button
                                 onClick={copyEmail}
@@ -113,9 +99,6 @@ const Contact = () => {
                         </div>
                     </div>
 
-                    <p className="ct-fade serif text-2xl sm:text-3xl text-bone/70 leading-snug">
-                        &ldquo;Where design meets performance — let&apos;s make your app feel effortless.&rdquo;
-                    </p>
                 </div>
 
                 {/* Form */}

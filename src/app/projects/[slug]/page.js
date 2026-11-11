@@ -10,6 +10,7 @@ import { projects, isProjectLive, splitTitle } from "@/app/lib/data/projects";
 import Navbar from "@/app/lib/components/Navbar";
 import Footer from "@/app/lib/components/Footer";
 import Magnetic from "@/app/lib/components/Magnetic";
+import { ProjectMockupCover, ProjectScreenshot } from "@/app/lib/components/ProjectMockup";
 import { site } from "@/app/lib/data/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,11 +27,13 @@ export default function ProjectDetails({ params }) {
     useEffect(() => {
         if (!project) return;
         const ctx = gsap.context(() => {
-            gsap.fromTo(".pd-cover img", { scale: 1.25 }, {
-                scale: 1,
-                ease: "none",
-                scrollTrigger: { trigger: ".pd-cover", start: "top bottom", end: "bottom top", scrub: true },
-            });
+            if (!project.mockupCover) {
+                gsap.fromTo(".pd-cover img", { scale: 1.25 }, {
+                    scale: 1,
+                    ease: "none",
+                    scrollTrigger: { trigger: ".pd-cover", start: "top bottom", end: "bottom top", scrub: true },
+                });
+            }
             gsap.from(".pd-feature", {
                 y: 50,
                 opacity: 0,
@@ -70,9 +73,9 @@ export default function ProjectDetails({ params }) {
     const liveUrl = project.live && project.live !== "#" ? project.live : null;
 
     const meta = [
-        ["Role", "Design & Flutter engineering"],
+        ["Role", project.role || "Design & Flutter engineering"],
         ["Category", project.category],
-        ["Platform", "Android · iOS"],
+        ["Platform", project.platform || "Android · iOS"],
         ["Status", live ? "● Live on store" : "Case study"],
     ];
 
@@ -133,7 +136,11 @@ export default function ProjectDetails({ params }) {
                     className="pd-cover relative mx-2 sm:mx-4 mt-12 aspect-[16/10] sm:aspect-[16/8] overflow-hidden rounded-[28px]"
                     style={{ background: accent }}
                 >
-                    <Image src={project.img} alt={`${project.title} cover`} fill priority sizes="100vw" className="object-cover" />
+                    {project.mockupCover ? (
+                        <ProjectMockupCover screens={project.mockupCover} sizes="(min-width: 768px) 275px, 30vw" eager />
+                    ) : (
+                        <Image src={project.img} alt={`${project.title} cover`} fill priority sizes="100vw" className="object-cover" />
+                    )}
                 </motion.section>
 
                 {/* Overview */}
@@ -173,6 +180,38 @@ export default function ProjectDetails({ params }) {
                         <p className="text-2xl sm:text-4xl leading-[1.2] tracking-tight font-medium">{project.longDesc}</p>
                     </div>
                 </section>
+
+                {project.caseStudy && (
+                    <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pb-24 sm:pb-32" aria-labelledby="case-study-title">
+                        <h2 id="case-study-title" className="serif text-4xl sm:text-6xl max-w-3xl leading-[1.05]">
+                            {project.caseStudy.heading}
+                        </h2>
+                        <div className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
+                            <div className="bg-ink p-6 sm:p-9">
+                                <h3 className="text-xl font-semibold" style={{ color: accent }}>The challenge</h3>
+                                <p className="mt-3 text-bone/75 leading-relaxed">{project.caseStudy.challenge}</p>
+                            </div>
+                            <div className="bg-ink p-6 sm:p-9">
+                                <h3 className="text-xl font-semibold" style={{ color: accent }}>{project.caseStudy.approachTitle}</h3>
+                                <p className="mt-3 text-bone/75 leading-relaxed">{project.caseStudy.approach}</p>
+                            </div>
+                        </div>
+
+                        <h3 className="mt-16 serif text-3xl sm:text-5xl">Inside the apps</h3>
+                        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-8">
+                            {project.caseStudy.gallery.map(({ app, screenshots }) => (
+                                <div key={app}>
+                                    <h4 className="mb-4 border-b border-line pb-3 text-lg font-semibold text-bone">{app}</h4>
+                                    <div className="grid gap-4 min-[480px]:grid-cols-2">
+                                        {screenshots.map((screen) => (
+                                            <ProjectScreenshot key={screen.title} screen={screen} />
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 {/* Features */}
                 <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pb-24 sm:pb-32">

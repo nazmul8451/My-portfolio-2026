@@ -96,16 +96,9 @@ const Hero = () => {
 
             <div className="hero-content flex-1 flex flex-col justify-between w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 pb-8 sm:pb-10">
                 {/* Top meta row */}
-                <div className="flex flex-wrap items-center justify-between gap-3 label text-ash">
+                <div className="label text-ash">
                     <span className="hero-fade">
                         <span className="text-ember">✺</span> Flutter Developer — {site.location}
-                    </span>
-                    <span className="hero-fade inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/60 px-3 py-1.5 text-bone">
-                        <span className="relative flex w-2 h-2">
-                            <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
-                            <span className="relative w-2 h-2 rounded-full bg-emerald-400" />
-                        </span>
-                        Available for new projects
                     </span>
                 </div>
 
@@ -142,7 +135,7 @@ const Hero = () => {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
                     <div className="md:col-span-5 lg:col-span-4">
                         <p className="hero-fade text-lg sm:text-xl leading-snug text-bone/85 max-w-md">
-                            I build <span className="serif text-[1.15em] text-ember">fast, beautiful</span> cross-platform apps with Flutter — from the first pixel to the Play Store &amp; App Store.
+                            I build mobile apps for Android and iOS with <span className="serif text-[1.15em] text-ember">Flutter</span>. My work includes sports booking, marketplaces, and microfinance.
                         </p>
                         <div className="hero-fade mt-7 flex flex-wrap items-center gap-3">
                             <Magnetic>
@@ -196,7 +189,7 @@ const Hero = () => {
                     <div className="md:col-span-3 grid grid-cols-3 md:grid-cols-1 gap-4 md:text-right">
                         {[
                             ["Focus", "Flutter · Dart"],
-                            ["Shipping to", "Android & iOS"],
+                            ["Platforms", "Android & iOS"],
                             ["Currently", "SparkTech Agency"],
                         ].map(([k, v]) => (
                             <div key={k} className="hero-fade">

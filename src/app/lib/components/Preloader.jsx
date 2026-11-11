@@ -101,7 +101,7 @@ const Preloader = () => {
 
             <div className="pl-fade">
                 <div className="flex items-end justify-between mb-4">
-                    <span className="label text-ash">Loading experience</span>
+                    <span className="label text-ash">Loading</span>
                     <span ref={countRef} className="display text-7xl sm:text-[10rem] text-bone tabular-nums">000</span>
                 </div>
                 <div className="h-px w-full bg-line overflow-hidden">

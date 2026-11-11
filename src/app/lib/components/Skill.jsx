@@ -18,22 +18,22 @@ const ShorebirdIcon = () => (
 const services = [
     {
         title: "Mobile App Development",
-        body: "Production-grade Flutter apps for Android & iOS from a single, maintainable codebase.",
+        body: "Build Android and iOS apps with Flutter and Dart.",
         tags: ["Flutter", "Dart", "Clean Architecture"],
     },
     {
         title: "UI Engineering & Motion",
-        body: "Figma designs turned into pixel-perfect, animated interfaces that feel native and alive.",
+        body: "Turn Figma designs into responsive Flutter screens and animations.",
         tags: ["Custom animations", "Responsive UI", "Figma"],
     },
     {
         title: "Backend & Real-time",
-        body: "REST APIs, WebSocket chat, push notifications, payments and Firebase — wired up properly.",
-        tags: ["REST", "Socket.io", "Firebase", "FCM"],
+        body: "Build REST APIs in Python with FastAPI and PostgreSQL, and integrate WebSocket chat, payments, and push notifications.",
+        tags: ["FastAPI", "PostgreSQL", "Socket.io", "Firebase"],
     },
     {
         title: "Release & Maintenance",
-        body: "Store submission, deep links, i18n and Shorebird OTA patches for zero-downtime fixes.",
+        body: "Prepare store releases, configure deep links and localization, and ship fixes with Shorebird.",
         tags: ["Play Store", "App Store", "Shorebird"],
     },
 ];
@@ -116,7 +116,6 @@ const Skill = () => {
                     <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
                         The <span className="serif text-ember">toolkit</span>
                     </h3>
-                    <span className="label text-ash">{stack.length} tools · daily drivers</span>
                 </div>
                 <div className="stack-grid grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-px bg-line border border-line rounded-3xl overflow-hidden">
                     {stack.map((t) => (

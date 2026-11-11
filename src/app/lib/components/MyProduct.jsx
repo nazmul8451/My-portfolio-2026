@@ -13,9 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
 const turfplay = projects.find((p) => p.slug === "turfplay-app");
 
 const highlights = [
-    ["0", "Double-bookings", "Optimistic slot locks"],
-    ["3+", "Sports supported", "Football · Cricket · Badminton"],
-    ["1", "Engineer", "Solo, full-cycle build"],
+    ["Players", "Find a venue, book a time, and pay in the app."],
+    ["Venue owners", "Manage bookings, walk-ins, and revenue."],
 ];
 
 // Flagship product spotlight — a full-bleed green "launch poster" for TurfPlay.
@@ -72,24 +71,22 @@ const MyProduct = () => {
                     <div className="lg:col-span-6 flex flex-col justify-between gap-12">
                         <div>
                             <div className="tp-in flex flex-wrap items-center gap-3 label">
-                                <span className="rounded-full bg-emerald-400 text-[#0f2a18] px-3 py-1 font-bold">My SaaS product</span>
                                 <span className="text-emerald-200/70">Live on Google Play</span>
                             </div>
                             <h2 className="tp-in display uppercase text-[18vw] sm:text-[8rem] lg:text-[9.5rem] mt-8 text-white">
                                 Turf<span className="text-emerald-400">Play</span>
                             </h2>
-                            <p className="tp-in serif text-3xl sm:text-4xl text-emerald-100 mt-2">Book your turf. Play your game.</p>
+                            <p className="tp-in serif text-3xl sm:text-4xl text-emerald-100 mt-2">Sports venue booking</p>
                             <p className="tp-in mt-6 max-w-lg text-emerald-50/70 leading-relaxed">
-                                Conceived, architected and built solo — real-time turf booking for players, and an automated slot &amp; revenue engine for venue owners.
+                                I built TurfPlay to help players find available football, cricket, and badminton venues and book a time from their phone.
                             </p>
                         </div>
 
-                        <div className="tp-in grid grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden">
-                            {highlights.map(([n, t, s]) => (
-                                <div key={t} className="bg-[#0f2a18] p-4 sm:p-5">
-                                    <div className="display text-5xl text-emerald-400">{n}</div>
-                                    <div className="mt-2 text-sm font-semibold">{t}</div>
-                                    <div className="text-xs text-emerald-50/50 mt-0.5">{s}</div>
+                        <div className="tp-in grid grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
+                            {highlights.map(([title, description]) => (
+                                <div key={title} className="bg-[#0f2a18] p-4 sm:p-5">
+                                    <div className="text-sm font-semibold">{title}</div>
+                                    <div className="mt-1 text-sm text-emerald-50/70">{description}</div>
                                 </div>
                             ))}
                         </div>

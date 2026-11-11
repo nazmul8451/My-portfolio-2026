@@ -13,7 +13,7 @@ const categories = [
     { label: "All", test: () => true },
     { label: LIVE, test: isProjectLive },
     { label: "Marketplace", test: (p) => /commerce|marketplace|platform/i.test(p.category + p.desc) },
-    { label: "AI", test: (p) => /\bai\b|collector|artificial/i.test(p.category) || p.tech.some((t) => /ai|openai/i.test(t)) },
+    { label: "Fintech", test: (p) => /fintech/i.test(p.category) },
     { label: "Social", test: (p) => /social/i.test(p.category) },
     { label: "Utility", test: (p) => /utility|productivity|database|tool|wellness/i.test(p.category) },
 ];
@@ -54,7 +54,7 @@ function ProjectsArchiveContent() {
                     transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                     className="display uppercase text-[20vw] lg:text-[14vw] leading-[0.82]"
                 >
-                    The <span className="serif normal-case text-ember">archive</span>
+                    All <span className="serif normal-case text-ember">projects</span>
                 </motion.h1>
 
                 {/* Controls */}
@@ -113,7 +113,7 @@ function ProjectsArchiveContent() {
 
                 {filtered.length === 0 && (
                     <div className="py-24 text-center">
-                        <p className="serif text-4xl">Nothing matches that — yet.</p>
+                        <p className="serif text-4xl">No matching projects</p>
                         <button
                             onClick={() => {
                                 setQuery("");

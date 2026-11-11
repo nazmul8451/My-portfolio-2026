@@ -101,11 +101,8 @@ const Projects = () => {
                         <span className="align-top text-[0.3em] ml-2 text-ash">({featured.length})</span>
                     </h2>
                     <p className="mt-8 max-w-sm text-bone/70 leading-relaxed">
-                        A few apps I&apos;m proud of — marketplaces, SaaS, AI and social. Each one designed, engineered and shipped with Flutter.
+                        Client work and personal Flutter projects, including Netro NGO, TurfPlay, and Djarna.
                     </p>
-                    <div className="mt-8 flex items-center gap-3 label text-ash">
-                        <span className="w-10 h-px bg-ember" /> Hover a poster to tilt it
-                    </div>
                 </div>
 
                 {featured.map((p, i) => (

@@ -5,26 +5,23 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import cutout from "../../../assets/rimon.png";
 import SectionHeading from "./SectionHeading";
-import { projects } from "../data/projects";
+import { projects, isProjectLive } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT =
-    "I'm a Flutter developer who treats every screen like a product launch. I obsess over buttery 60fps animations, clean architecture and the tiny details users feel but never notice — then ship it to real people on real stores.";
-
-const isLive = (p) => Boolean(p.isLive || p.appStore || p.playStore || (p.live && p.live !== "#"));
+    "I'm a Flutter developer based in Dhaka. At SparkTech Agency, I build mobile interfaces, connect them to APIs, and help release apps on Google Play and the App Store.";
 
 const stats = [
-    { value: projects.length, suffix: "+", label: "Apps designed & built" },
-    { value: projects.filter(isLive).length, suffix: "", label: "Live on Play Store / App Store" },
-    { value: 2, suffix: "", label: "Platforms from one codebase" },
-    { value: 100, suffix: "%", label: "Pixel-perfect obsession" },
+    { value: projects.length, suffix: "", label: "Portfolio projects" },
+    { value: projects.filter(isProjectLive).length, suffix: "", label: "Published apps" },
+    { value: 2, suffix: "", label: "Mobile platforms" },
 ];
 
 const principles = [
-    ["Performance first", "Smooth frames, lean builds, instant startup."],
-    ["Design-minded", "Figma to Flutter without losing a pixel."],
-    ["Ship it", "From architecture to store release & OTA hotfixes."],
+    ["Mobile UI", "I build Flutter screens from Figma designs and adapt them for different device sizes."],
+    ["App integrations", "I connect apps to REST APIs, payments, notifications, and live messaging."],
+    ["App releases", "I prepare builds for Google Play and the App Store and maintain them after release."],
 ];
 
 const About = () => {
@@ -116,7 +113,7 @@ const About = () => {
                         ))}
                     </p>
 
-                    <div className="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border-y border-line">
+                    <div className="mt-16 sm:mt-24 grid grid-cols-3 gap-px bg-line border-y border-line">
                         {stats.map((s) => (
                             <div key={s.label} className="bg-ink py-8 px-4 lg:px-6">
                                 <div className="display text-6xl sm:text-7xl text-bone">

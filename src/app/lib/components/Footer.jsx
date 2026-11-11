@@ -43,7 +43,7 @@ const Footer = () => {
                 <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
                     <div className="col-span-2 md:col-span-5">
                         <p className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight max-w-md">
-                            Got an idea? <span className="serif">Let&apos;s ship it</span> to every pocket.
+                            Contact <span className="serif">Rimon</span>
                         </p>
                         <a href={`mailto:${site.email}`} className="mt-6 inline-block text-lg font-semibold link-line">
                             {site.email}

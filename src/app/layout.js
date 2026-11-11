@@ -102,10 +102,10 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}>
       <head>
         <title>Nazmul Islam Rimon — Flutter Developer</title>
-        <meta name="description" content="Nazmul Islam Rimon is a Flutter developer from Dhaka building fast, beautiful cross-platform apps — live on Google Play and the App Store." />
+        <meta name="description" content="Mobile development portfolio of Nazmul Islam Rimon, a Flutter developer based in Dhaka. Projects include Netro NGO, TurfPlay, and Djarna." />
         <meta name="theme-color" content="#0c0b0a" />
         <meta property="og:title" content="Nazmul Islam Rimon — Flutter Developer" />
-        <meta property="og:description" content="Cross-platform mobile apps, crafted with obsession. TurfPlay, Djarna, Gathering and more." />
+        <meta property="og:description" content="Flutter projects by Nazmul Islam Rimon, including Netro NGO, TurfPlay, and Djarna." />
       </head>
       <body className="antialiased font-sans bg-ink text-bone select-none">
         <ReactLenis root options={{ lerp: 0.09 }}>

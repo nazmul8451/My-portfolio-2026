@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { isProjectLive, splitTitle } from "../data/projects";
+import { ProjectMockupCover } from "./ProjectMockup";
 
 const isLight = (hex) => {
     const n = parseInt(hex.slice(1), 16);
@@ -13,8 +14,8 @@ const isLight = (hex) => {
 // A movie-poster style card: issue number, giant title, framed cover, film-style credits.
 const ProjectPoster = ({ project, index, className = "", priority = false }) => {
     const ref = useRef(null);
-    const accent = project.accent || "#ff4d1c";
-    const light = isLight(accent);
+    const posterColor = project.posterColor || project.accent || "#ff4d1c";
+    const light = isLight(posterColor);
     const fg = light ? "#0c0b0a" : "#f2ede4";
     const [name, subtitle] = splitTitle(project.title);
     const live = isProjectLive(project);
@@ -49,7 +50,7 @@ const ProjectPoster = ({ project, index, className = "", priority = false }) => 
             <article
                 ref={ref}
                 className="relative h-full w-full overflow-hidden rounded-[22px] transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0))_rotateY(var(--ry,0))] [transform-style:preserve-3d] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
-                style={{ background: accent, color: fg }}
+                style={{ background: posterColor, color: fg }}
             >
                 {/* Paper texture + tonal gradient */}
                 <div
@@ -91,14 +92,18 @@ const ProjectPoster = ({ project, index, className = "", priority = false }) => 
                             className="absolute inset-0 overflow-hidden rounded-2xl ring-1 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] [transform:translateZ(40px)]"
                             style={{ "--tw-ring-color": light ? "rgba(0,0,0,0.15)" : "rgba(255,255,255,0.2)" }}
                         >
-                            <Image
-                                src={project.img}
-                                alt={`${project.title} cover`}
-                                fill
-                                priority={priority}
-                                sizes="(min-width:1024px) 40vw, 90vw"
-                                className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
-                            />
+                            {project.mockupCover ? (
+                                <ProjectMockupCover screens={project.mockupCover} sizes="(min-width: 1024px) 15vw, 30vw" eager={priority} />
+                            ) : (
+                                <Image
+                                    src={project.img}
+                                    alt={`${project.title} cover`}
+                                    fill
+                                    priority={priority}
+                                    sizes="(min-width:1024px) 40vw, 90vw"
+                                    className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                                />
+                            )}
                         </div>
 
                         {/* Live stamp */}
@@ -114,25 +119,17 @@ const ProjectPoster = ({ project, index, className = "", priority = false }) => 
                         )}
                     </div>
 
-                    {/* Credits */}
-                    <div className="mt-5">
+                    <div className="mt-5 flex items-center justify-between gap-3">
                         <p className="text-[0.62rem] uppercase tracking-[0.18em] leading-relaxed opacity-75 line-clamp-2">
-                            <span className="font-bold">Starring</span> {project.tech.slice(0, 6).join(" · ")}
+                            {project.tech.slice(0, 6).join(" · ")}
                         </p>
-                        <div className="h-px my-3 opacity-30" style={{ background: fg }} />
-                        <div className="flex items-end justify-between gap-3">
-                            <p className="text-[0.6rem] uppercase tracking-[0.2em] leading-snug opacity-70">
-                                A Nazmul Islam Rimon
-                                <br />
-                                <span className="font-bold opacity-100">Production</span>
-                            </p>
-                            <span
-                                className="shrink-0 grid place-items-center w-11 h-11 rounded-full transition-transform duration-500 group-hover:rotate-45"
-                                style={{ background: fg, color: accent }}
-                            >
-                                ↗
-                            </span>
-                        </div>
+                        <span
+                            aria-hidden="true"
+                            className="shrink-0 grid place-items-center w-11 h-11 rounded-full transition-transform duration-500 group-hover:rotate-45"
+                            style={{ background: fg, color: posterColor }}
+                        >
+                            ↗
+                        </span>
                     </div>
                 </div>
 

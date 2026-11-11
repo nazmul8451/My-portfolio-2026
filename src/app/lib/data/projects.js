@@ -12,8 +12,70 @@ import project11 from '../../../assets/Screenshot 2026-04-21 021157.png';
 import project12 from '../../../assets/coffe_app_cover.png';
 import project13 from '../../../assets/djrana_cover.png';
 import turfplayCover from '../../../assets/Frame 9361 (1).png';
+import netroFieldMember from '../../../assets/netro/field-member-registration.webp';
+import netroFieldDayEnd from '../../../assets/netro/field-day-end.webp';
+import netroAdminSavings from '../../../assets/netro/admin-savings-scheme.webp';
+import netroAdminPermissions from '../../../assets/netro/admin-permissions.webp';
 
 export const projects = [
+    {
+        slug: "netro-ngo",
+        accent: "#63c8a5",
+        posterColor: "#dce7de",
+        title: "Netro NGO — Microfinance Management",
+        category: "Fintech / NGO Operations",
+        role: "Flutter & FastAPI development",
+        platform: "Android",
+        featured: true,
+        desc: "Two Flutter apps and a FastAPI backend for field collections and branch operations.",
+        longDesc: "Built for a Bangladeshi client, Netro NGO pairs two Bangla-first Flutter apps with a FastAPI backend. Field officers record loan repayments and savings deposits during visits. Branch staff use the admin app to review collections, approve requests, and reconcile cash.",
+        mockupCover: [netroAdminSavings, netroFieldDayEnd],
+        tech: ["Flutter", "Dart", "Python", "FastAPI", "PostgreSQL"],
+        caseStudy: {
+            heading: "From field collection to branch reconciliation",
+            challenge: "Field officers need to record payments during visits, even when connectivity drops. Branch staff need those records to review collections, check cash handovers, and follow up on overdue installments.",
+            approachTitle: "The FastAPI backend",
+            approach: "I built a shared REST API in Python with FastAPI and PostgreSQL. The field app queues collections on the device and submits them when it reconnects. Separate routes and permissions let branch staff review those records, approve cash handovers, and run reports.",
+            gallery: [
+                {
+                    app: "Field Officer App",
+                    screenshots: [
+                        {
+                            title: "Member registration",
+                            image: netroFieldMember,
+                            caption: "Register a member and submit the record for branch approval.",
+                        },
+                        {
+                            title: "Day-end cash count",
+                            image: netroFieldDayEnd,
+                            caption: "Count cash by denomination before handing it over to the branch.",
+                        },
+                    ],
+                },
+                {
+                    app: "Admin App",
+                    screenshots: [
+                        {
+                            title: "Savings schemes",
+                            image: netroAdminSavings,
+                            caption: "Set the deposit schedule, minimum contribution, and term.",
+                        },
+                        {
+                            title: "Roles and permissions",
+                            image: netroAdminPermissions,
+                            caption: "Choose which staff can manage records and approve cash handovers.",
+                        },
+                    ],
+                },
+            ],
+        },
+        features: [
+            "Member and group management: Organize member records, savings groups, branches, and field assignments.",
+            "Loan and savings workflows: Review applications, track installment schedules, and record savings deposits and withdrawals.",
+            "Field collection and sync: Capture repayments during visits and synchronize pending entries when the device reconnects.",
+            "Branch accounting and reports: Review cash handovers, daily collections, disbursements, and overdue loans.",
+        ],
+    },
     {
         slug: "beancraft-coffee",
         accent: "#c8834a",
@@ -91,8 +153,8 @@ export const projects = [
         category: "SaaS Platform / Mobile App",
         featured: true,
         isLive: true,
-        desc: "My flagship sports-tech SaaS platform empowering players to discover, book, and pay for sports turfs in real-time, while providing venue owners an automated slot & revenue management engine. Live on Google Play.",
-        longDesc: "TurfPlay is my proprietary SaaS (Software-as-a-Service) product engineered from the ground up to revolutionize sports facility management and player booking experiences. Built solo with Flutter and a scalable cloud backend, TurfPlay bridges the gap between sports enthusiasts and arena owners. Players can instantly discover nearby venues (Football, Cricket, Badminton), view real-time turf availability, book slots seamlessly, and receive digital passes. For venue managers, TurfPlay provides an automated scheduling dashboard that eliminates double-booking chaos and accelerates venue revenue growth.",
+        desc: "A Flutter app for booking sports venues, with a dashboard for venue owners.",
+        longDesc: "I built TurfPlay to let players find nearby football, cricket, and badminton venues, check availability, and book and pay from their phones. Venue owners can manage their schedules, record walk-ins, and track booking revenue.",
         img: turfplayCover,
         tech: [
             "Flutter",
@@ -105,12 +167,11 @@ export const projects = [
             "Cloud Functions"
         ],
         features: [
-            "Real-Time Slot Engine: Instant ground reservation with optimistic UI locks to guarantee zero double-bookings",
+            "Live availability: Players see available time slots and the app locks a slot during booking.",
             "Geo-Location Discovery: Interactive Google Maps integration with radius-based search and filter by sport & amenities",
             "Secure Payment Gateway: Instant online checkout with digital invoice generation and SMS/App notification alerts",
             "Multi-Sport Venue Support: Customizable time-slot matrices for Football 5-a-side/7-a-side, Cricket turfs, and Badminton courts",
-            "Venue Operations Dashboard: Automated revenue tracking, peak-hour analytics, and manual walk-in management tools",
-            "High-Performance Architecture: Designed for low-latency concurrent traffic during peak evening and weekend booking rushes"
+            "Venue dashboard: Track revenue, check peak booking hours, and record walk-ins."
         ],
         live: "https://play.google.com/store/apps/details?id=com.turfplay.app&hl=en",
         playStore: "https://play.google.com/store/apps/details?id=com.turfplay.app&hl=en",
