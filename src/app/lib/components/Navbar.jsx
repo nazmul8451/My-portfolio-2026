@@ -7,18 +7,6 @@ import { useLenis } from "@studio-freight/react-lenis";
 import { navLinks, site } from "../data/site";
 import Magnetic from "./Magnetic";
 
-const useDhakaTime = () => {
-    const [time, setTime] = useState("");
-    useEffect(() => {
-        const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: site.timezone });
-        const tick = () => setTime(fmt.format(new Date()));
-        tick();
-        const id = setInterval(tick, 15000);
-        return () => clearInterval(id);
-    }, []);
-    return time;
-};
-
 const Navbar = () => {
     const [open, setOpen] = useState(false);
     const [hidden, setHidden] = useState(false);
@@ -27,7 +15,6 @@ const Navbar = () => {
     const router = useRouter();
     const isHome = pathname === "/";
     const lenis = useLenis();
-    const time = useDhakaTime();
 
     const handleNavClick = (e, targetHash) => {
         e.preventDefault();
@@ -124,9 +111,6 @@ const Navbar = () => {
 
                     {/* Right */}
                     <div className="flex items-center gap-4">
-                        <span className="hidden xl:block label text-ash">
-                            Dhaka <span className="text-bone">{time}</span> GMT+6
-                        </span>
                         <Magnetic className="hidden sm:inline-block">
                             <Link
                                 href={isHome ? "#contact" : "/#contact"}
