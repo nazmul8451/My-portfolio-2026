@@ -101,6 +101,29 @@
     transform: translateY(3.5cqh) rotate(4deg);
 }
 
+.artworkCover {
+    background: radial-gradient(ellipse at 50% 40%, #493569, #191427 72%);
+}
+
+.artworkCover::before {
+    border-color: #a98af436;
+}
+
+.artworkCover .coverStage {
+    gap: min(3cqw, 4cqh);
+}
+
+.coverArtwork {
+    width: min(42cqw, 47cqh, 330px);
+    height: auto;
+    border-radius: clamp(4px, 1cqw, 14px);
+    box-shadow: 0 12px 30px #08051288;
+}
+
+.coverArtwork:last-child {
+    transform: translateY(3cqh);
+}
+
 .figure {
     min-width: 0;
     margin: 0;
@@ -125,6 +148,17 @@
     width: min(100%, 11.75rem);
     padding: 0.4rem;
     transition: transform 280ms ease;
+}
+
+.artworkPreview {
+    padding: 0;
+    background: #151021;
+}
+
+.artworkPreview img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .open {

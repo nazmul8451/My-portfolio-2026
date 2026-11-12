@@ -137,7 +137,12 @@ export default function ProjectDetails({ params }) {
                     style={{ background: accent }}
                 >
                     {project.mockupCover ? (
-                        <ProjectMockupCover screens={project.mockupCover} sizes="(min-width: 768px) 275px, 30vw" eager />
+                        <ProjectMockupCover
+                            screens={project.mockupCover}
+                            sizes="(min-width: 768px) 330px, 35vw"
+                            storeArtwork={project.storeArtwork}
+                            eager
+                        />
                     ) : (
                         <Image src={project.img} alt={`${project.title} cover`} fill priority sizes="100vw" className="object-cover" />
                     )}
@@ -197,14 +202,19 @@ export default function ProjectDetails({ params }) {
                             </div>
                         </div>
 
-                        <h3 className="mt-16 serif text-3xl sm:text-5xl">Inside the apps</h3>
-                        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-8">
+                        <h3 className="mt-16 serif text-3xl sm:text-5xl">{project.caseStudy.galleryTitle || "Inside the apps"}</h3>
+                        <div className={`mt-8 grid gap-10 lg:gap-8 ${project.caseStudy.gallery.length > 1 ? "lg:grid-cols-2" : ""}`}>
                             {project.caseStudy.gallery.map(({ app, screenshots }) => (
-                                <div key={app}>
-                                    <h4 className="mb-4 border-b border-line pb-3 text-lg font-semibold text-bone">{app}</h4>
-                                    <div className="grid gap-4 min-[480px]:grid-cols-2">
+                                <div key={app || screenshots[0].title}>
+                                    {app && <h4 className="mb-4 border-b border-line pb-3 text-lg font-semibold text-bone">{app}</h4>}
+                                    <div className={`grid gap-4 min-[480px]:grid-cols-2 ${app ? "" : "lg:grid-cols-4"}`}>
                                         {screenshots.map((screen) => (
-                                            <ProjectScreenshot key={screen.title} screen={screen} />
+                                            <ProjectScreenshot
+                                                key={screen.title}
+                                                screen={screen}
+                                                storeArtwork={project.storeArtwork}
+                                                headingLevel={app ? "h5" : "h4"}
+                                            />
                                         ))}
                                     </div>
                                 </div>

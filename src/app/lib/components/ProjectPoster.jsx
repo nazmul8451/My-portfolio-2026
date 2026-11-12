@@ -93,7 +93,12 @@ const ProjectPoster = ({ project, index, className = "", priority = false }) => 
                             style={{ "--tw-ring-color": light ? "rgba(0,0,0,0.15)" : "rgba(255,255,255,0.2)" }}
                         >
                             {project.mockupCover ? (
-                                <ProjectMockupCover screens={project.mockupCover} sizes="(min-width: 1024px) 15vw, 30vw" eager={priority} />
+                                <ProjectMockupCover
+                                    screens={project.mockupCover}
+                                    sizes="(min-width: 1024px) 17vw, 38vw"
+                                    eager={priority}
+                                    storeArtwork={project.storeArtwork}
+                                />
                             ) : (
                                 <Image
                                     src={project.img}

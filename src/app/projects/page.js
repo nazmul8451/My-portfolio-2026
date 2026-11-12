@@ -12,7 +12,7 @@ const LIVE = "Live apps";
 const categories = [
     { label: "All", test: () => true },
     { label: LIVE, test: isProjectLive },
-    { label: "Marketplace", test: (p) => /commerce|marketplace|platform/i.test(p.category + p.desc) },
+    { label: "Marketplace", test: (p) => /commerce|marketplace/i.test(`${p.category} ${p.title}`) },
     { label: "Fintech", test: (p) => /fintech/i.test(p.category) },
     { label: "Social", test: (p) => /social/i.test(p.category) },
     { label: "Utility", test: (p) => /utility|productivity|database|tool|wellness/i.test(p.category) },
@@ -33,7 +33,7 @@ function ProjectsArchiveContent() {
     const filtered = projects.filter(
         (p) =>
             cat.test(p) &&
-            (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.tech.some((t) => t.toLowerCase().includes(q)))
+            (!q || [p.title, p.category, p.platform, ...p.tech].some((value) => value?.toLowerCase().includes(q)))
     );
 
     return (
@@ -85,7 +85,7 @@ function ProjectsArchiveContent() {
                         <input
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search by name or tech…"
+                            placeholder="Search projects"
                             className="w-full bg-ink-2 border border-line focus:border-ember rounded-full px-5 py-3 outline-none text-sm placeholder:text-ash/70 transition-colors"
                         />
                         <span className="absolute right-5 top-1/2 -translate-y-1/2 label text-ash">⌕</span>

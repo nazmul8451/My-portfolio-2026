@@ -16,8 +16,51 @@ import netroFieldMember from '../../../assets/netro/field-member-registration.we
 import netroFieldDayEnd from '../../../assets/netro/field-day-end.webp';
 import netroAdminSavings from '../../../assets/netro/admin-savings-scheme.webp';
 import netroAdminPermissions from '../../../assets/netro/admin-permissions.webp';
+import areisHost from '../../../assets/areis/host-live.webp';
+import areisMiniPlayer from '../../../assets/areis/mini-player.webp';
+import areisTradeVoting from '../../../assets/areis/trade-voting.webp';
+import areisCheckout from '../../../assets/areis/checkout.webp';
 
 export const projects = [
+    {
+        slug: "areis",
+        accent: "#b8a5ff",
+        posterColor: "#211a37",
+        title: "AREIS — Live Auctions & Card Trading",
+        category: "Live Streaming / Marketplace",
+        role: "Flutter development",
+        platform: "iOS",
+        featured: true,
+        appStore: "https://apps.apple.com/uz/app/areis-llc/id6807249678",
+        desc: "An iOS marketplace where collectors watch live shows, bid on cards, and trade with each other.",
+        longDesc: "AREIS brings card auctions and trading into a Flutter app for iPhone and iPad. Sellers host live shows, while viewers watch, chat, and bid. A floating mini player keeps the show visible as viewers browse the marketplace.",
+        mockupCover: [areisHost, areisMiniPlayer],
+        storeArtwork: true,
+        tech: ["Flutter", "Dart", "Agora RTC", "Socket.IO", "Stripe", "Firebase"],
+        caseStudy: {
+            heading: "From live show to checkout",
+            challenge: "Viewers need to follow the stream, see the current bid, and browse listings without losing track of the auction.",
+            approachTitle: "Video and auction updates",
+            approach: "The Flutter app uses Agora for live video and Socket.IO for auction and chat updates. Viewers can keep the show in a floating player while browsing, then complete a purchase through Stripe checkout.",
+            galleryTitle: "App Store screenshots",
+            gallery: [
+                {
+                    screenshots: [
+                        { title: "Host a live show", image: areisHost, caption: "Start an auction and manage items from the host view." },
+                        { title: "Floating mini player", image: areisMiniPlayer, caption: "Keep watching while browsing the marketplace." },
+                        { title: "Trade voting", image: areisTradeVoting, caption: "Compare cards in a proposed trade and vote on the offer." },
+                        { title: "Checkout", image: areisCheckout, caption: "Review the order, shipping, and payment before confirming." },
+                    ],
+                },
+            ],
+        },
+        features: [
+            "Live auctions: Hosts can start a show and take bids while viewers watch and chat.",
+            "Floating mini player: Keep the broadcast visible while navigating the app.",
+            "Card trading: Propose swaps and vote on community trades.",
+            "Stripe checkout: Review the order and delivery details before paying.",
+        ],
+    },
     {
         slug: "netro-ngo",
         accent: "#63c8a5",
